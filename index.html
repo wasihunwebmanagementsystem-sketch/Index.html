@@ -1,208 +1,124 @@
-<!DOCTYPE html>
-<html lang="am">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>amde-chat | አራቱ ቅዱሳን የዛግዌ ነገሥታት</title>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;600;800&family=Plus+Jakarta+Sans:wght@800&display=swap" rel="stylesheet">
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Debre Tabor Secondary School - Results</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Ethiopic:wght@600;800&display=swap">
 <style>
-:root{--bg:#F0F2F5;--sf:#fff;--pr:#0866FF;--tx:#050505;--t2:#65676B;--hv:#F2F2F2;--ic:#E4E6EB}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Noto Sans Ethiopic',system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--tx);line-height:1.6}
-#splash{position:fixed;inset:0;z-index:9999;background:radial-gradient(circle at top right,#0a49b5,#051636 70%,#020817);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transition:opacity .8s,visibility .8s}
-#splash.out{opacity:0;visibility:hidden;pointer-events:none}
-.bub{width:86px;height:86px;background:linear-gradient(135deg,#0866FF,#38bdf8);border-radius:26px 26px 26px 6px;display:flex;align-items:center;justify-content:center;gap:7px;margin-bottom:22px;box-shadow:0 18px 40px rgba(8,102,255,.55);animation:fl 2.4s ease-in-out infinite}
-.bub i{width:11px;height:11px;background:#fff;border-radius:50%;animation:bd 1.3s infinite both}
-.bub i:nth-child(1){animation-delay:-.32s}.bub i:nth-child(2){animation-delay:-.16s}
-@keyframes bd{0%,80%,100%{transform:scale(.4);opacity:.5}40%{transform:scale(1);opacity:1}}
-@keyframes fl{50%{transform:translateY(-12px) rotate(-3deg)}}
-.brand{font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(2.4rem,7vw,3.8rem);font-weight:800;background:linear-gradient(90deg,#fff,#93C5FD,#fff);background-size:200% auto;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:sh 3s linear infinite}
-@keyframes sh{to{background-position:200% center}}
-.sub{color:#CBD5E1;margin:6px 0 24px}
-.bar{width:220px;height:5px;background:rgba(255,255,255,.15);border-radius:9px;overflow:hidden;margin-bottom:22px}
-.bar b{display:block;height:100%;width:0;background:linear-gradient(90deg,#38bdf8,#0866FF);animation:fp 3.2s forwards}
-@keyframes fp{to{width:100%}}
-.enter{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);color:#fff;padding:10px 26px;border-radius:99px;font:600 15px inherit;font-family:inherit;cursor:pointer}
-.enter:hover{background:var(--pr)}
-.nav{position:fixed;top:0;left:0;right:0;height:56px;background:var(--sf);box-shadow:0 1px 2px rgba(0,0,0,.1);display:flex;align-items:center;justify-content:space-between;padding:0 16px;z-index:1000}
-.nl,.nr{display:flex;align-items:center;gap:8px;flex:1}.nr{justify-content:flex-end}
-.logo{width:40px;height:40px;border-radius:50%;background:var(--pr);color:#fff;display:flex;align-items:center;justify-content:center;font:800 24px 'Plus Jakarta Sans';flex-shrink:0}
-.search{background:var(--bg);border-radius:50px;height:40px;padding:0 14px;width:240px;display:flex;align-items:center}
-.search input{border:0;background:transparent;outline:0;font:inherit;font-size:14px;width:100%}
-.nc{display:flex;flex:2;max-width:560px;height:100%}
-.tab{flex:1;display:flex;align-items:center;justify-content:center;color:var(--t2);cursor:pointer;position:relative;font-size:22px}
-.tab:hover{background:var(--hv)}.tab.on{color:var(--pr)}
-.tab.on::after{content:"";position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--pr)}
-.cb{width:40px;height:40px;border-radius:50%;background:var(--ic);display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative}
-.cb em{position:absolute;top:-3px;right:-3px;background:#E41E3F;color:#fff;font:700 11px sans-serif;padding:1px 5px;border-radius:9px}
-.wrap{padding-top:56px;display:flex;justify-content:space-between}
-.side{width:280px;position:sticky;top:56px;height:calc(100vh - 56px);padding:16px 8px;overflow-y:auto}
-.si{display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:8px;cursor:pointer;font-weight:600;font-size:14.5px;color:inherit;text-decoration:none}
-.si:hover{background:#E4E6E9}
-.si span{font-size:20px;width:34px;text-align:center}
-.sh{font-weight:700;color:var(--t2);padding:10px 12px 4px}
-.feed{flex:1;max-width:680px;margin:0 auto;padding:16px 12px 60px;min-width:0}
-.card{background:var(--sf);border-radius:8px;box-shadow:0 1px 2px rgba(0,0,0,.2);margin-bottom:16px;overflow:hidden}
-.cover{height:200px;background:linear-gradient(135deg,#7c2d12,#b45309 45%,#1e3a8a);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;position:relative}
-.cover::before{content:"";position:absolute;inset:0;opacity:.14;background:radial-gradient(#fff 1.5px,transparent 1.5px) 0 0/20px 20px}
-.cover h2,.cover p{position:relative}.cover h2{font-size:clamp(1.2rem,3vw,1.8rem);font-weight:800}
-.pinfo{padding:0 20px 16px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px}
-.pav{display:flex;align-items:flex-end;gap:14px;margin-top:-34px}
-.av{border-radius:50%;background:linear-gradient(135deg,#0866FF,#1e40af);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0}
-.pav .av{width:92px;height:92px;border:4px solid #fff;font-size:34px}
-.pav h1{font-size:20px;font-weight:800}
-.vf{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;background:var(--pr);color:#fff;border-radius:50%;font-size:10px;vertical-align:middle}
-.sm{font-size:13.5px;color:var(--t2);font-weight:600}
-.btn{border:0;padding:8px 16px;border-radius:6px;font:600 14px inherit;font-family:inherit;cursor:pointer;background:var(--ic);color:var(--tx)}
-.btn.p{background:var(--pr);color:#fff}
-.ph{display:flex;justify-content:space-between;align-items:center;padding:12px 16px 6px}
-.pa{display:flex;gap:10px;align-items:center}.pa .av{width:40px;height:40px}
-.pa b{font-size:15px}.pt{font-size:12.5px;color:var(--t2)}
-.pb{padding:4px 16px 12px;font-size:15.5px}
-.pb h4{font-size:18px;font-weight:800;color:var(--pr)}
-.tag{display:inline-block;background:#E7F3FF;color:var(--pr);font-weight:700;font-size:13.5px;padding:3px 10px;border-radius:6px;margin:4px 0 8px}
-.pb p{margin-bottom:9px}.pb p b{border-left:3px solid var(--pr);padding-left:7px}
-.more{display:none}.more.open{display:block}
-.seemore{color:var(--t2);font-weight:700;cursor:pointer;background:none;border:0;font:700 14.5px inherit;font-family:inherit;padding:2px 0}
-.seemore:hover{text-decoration:underline}
-.banner{padding:22px 20px;color:#fff}
-.banner small{background:rgba(255,255,255,.2);padding:2px 10px;border-radius:99px;font-weight:700;font-size:12px}
-.banner h5{font-size:20px;font-weight:800;margin-top:6px}.banner p{font-size:14px;opacity:.92}
-.rs{display:flex;justify-content:space-between;padding:10px 16px;font-size:13.5px;color:var(--t2);border-bottom:1px solid var(--ic)}
-.acts{display:flex;padding:4px 12px;border-bottom:1px solid var(--ic)}
-.ab{flex:1;padding:8px;border:0;border-radius:6px;background:none;color:var(--t2);font:600 14.5px inherit;font-family:inherit;cursor:pointer}
-.ab:hover{background:var(--hv)}.ab.liked{color:var(--pr)}
-.cm{padding:12px 16px}
-.ci{display:flex;gap:8px;margin-bottom:10px}
-.ci .av{width:32px;height:32px;font-size:13px;background:#D8DADF;color:#050505}
-.cbub{background:var(--bg);padding:7px 12px;border-radius:16px;max-width:90%}
-.cbub b{font-size:13px;display:block}.cbub span{font-size:14px;word-break:break-word}
-.cin{display:flex;gap:8px;background:var(--bg);border-radius:99px;padding:6px 14px}
-.cin input{flex:1;border:0;background:transparent;outline:0;font:inherit;font-size:14px;min-width:0}
-.cin button{border:0;background:none;color:var(--pr);font:700 14px inherit;font-family:inherit;cursor:pointer}
-.ts{overflow-x:auto;padding:0 16px 16px}
-table{border-collapse:collapse;font-size:13.5px;min-width:560px;width:100%}
-th,td{padding:9px 11px;border:1px solid #E4E6EB;text-align:left;vertical-align:top}th{background:var(--bg)}
-.ct{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;font-weight:600;font-size:14px;cursor:pointer}
-.ct:hover{background:#E4E6E9}
-.ct .av{width:34px;height:34px;font-size:13px;background:#CBD5E1;color:#050505;position:relative}
-.ct .av::after{content:"";position:absolute;bottom:0;right:0;width:10px;height:10px;background:#31A24C;border:2px solid var(--bg);border-radius:50%}
-.sp{background:var(--sf);border-radius:8px;padding:12px;font-size:13.5px;margin:0 4px 12px}
-:focus-visible{outline:2px solid var(--pr);outline-offset:2px}
-@media(max-width:1100px){.side.r{display:none}}
-@media(max-width:820px){.side.l,.nc{display:none}.search{width:40px;padding:0}.search input{display:none}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important}}
-</style>
-</head>
-<body>
-
-<div id="splash">
-  <div class="bub"><i></i><i></i><i></i></div>
-  <div class="brand">amde-chat</div>
-  <p class="sub">የኢትዮጵያ ታሪክና ቅርስ ማኅበራዊ መድረክ</p>
-  <div class="bar"><b></b></div>
-  <button class="enter" onclick="enterSite()">ወደ ገጹ ይግቡ</button>
-</div>
-
-<header class="nav">
-  <div class="nl"><div class="logo">a</div><label class="search">🔍&nbsp;<input placeholder="በamde-chat ውስጥ ይፈልጉ..." oninput="filterPosts(this.value)"></label></div>
-  <nav class="nc"><div class="tab on">🏠</div><div class="tab">🎬</div><div class="tab">🏪</div><div class="tab">👥</div><div class="tab">🎮</div></nav>
-  <div class="nr"><div class="cb">⋮⋮</div><div class="cb">💬</div><div class="cb">🔔<em>4</em></div><div class="cb av" style="width:40px;background:#0866FF;color:#fff;font-weight:800">እ</div></div>
-</header>
-
-<div class="wrap">
-  <aside class="side l">
-    <a class="si" href="#p0"><span>🏛️</span>amde-chat ታሪክ</a>
-    <a class="si" href="#p1"><span>👑</span>ቅዱስ ይምርሐነ ክርስቶስ</a>
-    <a class="si" href="#p2"><span>🕊️</span>ቅዱስ ገብረ ማርያም (ሐርቤ)</a>
-    <a class="si" href="#p3"><span>⛪</span>ቅዱስ ላሊበላ</a>
-    <a class="si" href="#p4"><span>💧</span>ቅዱስ ነዓኩቶ ለአብ</a>
-    <a class="si" href="#cmp"><span>📊</span>ንጽጽር</a>
-    <div class="sh">አቋራጮች</div>
-    <a class="si" href="#p3"><span>🌍</span>የዩኔስኮ ቅርሶች</a>
-  </aside>
-
-  <main class="feed">
-    <section class="card">
-      <div class="cover"><h2>አራቱ ቅዱሳን የዛግዌ ነገሥታት</h2><p>12ኛው – 13ኛው ክፍለ ዘመን · ንግሥናን ከክህነት ጋር አጣምረው የመሩ</p></div>
-      <div class="pinfo">
-        <div class="pav"><div class="av">አ</div><div><h1>የኢትዮጵያ ታሪክና ቅርስ <span class="vf">✓</span></h1><div class="sm">128K ተከታዮች · በamde-chat</div></div></div>
-        <div><button class="btn p" id="fb" onclick="toggleFollow()">👍 ተከተል</button> <button class="btn" onclick="sharePage()">↗ አጋራ</button></div>
-      </div>
-    </section>
-    <div id="posts"></div>
-
-    <section class="card" id="cmp">
-      <div class="ph"><div class="pa"><div class="av">አ</div><div><b>የኢትዮጵያ ታሪክና ቅርስ <span class="vf">✓</span></b><div class="pt">ማጠቃለያ ንጽጽር · 🌍</div></div></div></div>
-      <div class="pb"><h4>የአራቱ ቅዱሳን ነገሥታት ንጽጽር</h4></div>
-      <div class="ts"><table>
-        <tr><th>መለያ</th><th>ይምርሐነ ክርስቶስ</th><th>ገብረ ማርያም (ሐርቤ)</th><th>ላሊበላ</th><th>ነዓኩቶ ለአብ</th></tr>
-        <tr><td>ዝምድና</td><td>የግርማ ሥዩም ልጅ</td><td>የላሊበላ ታላቅ ወንድም</td><td>የሐርቤ ታናሽ ወንድም</td><td>የሐርቤ ልጅ</td></tr>
-        <tr><td>መለያ ባሕርይ</td><td>ንግሥናና ክህነት</td><td>ዙፋንን በሰላም መስጠት</td><td>ዳግማዊት ኢየሩሳሌም</td><td>ትሕትናና ባሕታዊነት</td></tr>
-        <tr><td>ዋና ቅርስ</td><td>የዋሻ ቤተክርስቲያን</td><td>ሰላማዊ ሽግግር</td><td>11ዱ ውቅር አብያተ ክርስቲያናት</td><td>ዋሻ ገዳምና ጠበል</td></tr>
-      </table></div>
-    </section>
-  </main>
-
-  <aside class="side r">
-    <div class="sh">የተደገፈ (Sponsored)</div>
-    <div class="sp">🏔️ ላሊበላን ይጎብኙ — የዓለም ቅርስ በላስታ ተራሮች ላይ።</div>
-    <div class="sh">ተዛማጅ ገጾች</div>
-    <div class="ct"><div class="av">ላ</div>ላሊበላ ቅርስ ጥበቃ</div>
-    <div class="ct"><div class="av">ይ</div>ይምርሐነ ክርስቶስ ገዳም</div>
-    <div class="ct"><div class="av">ነ</div>ነዓኩቶ ለአብ ዋሻ ገዳም</div>
-    <div class="sh">እውቂያዎች</div>
-    <div class="ct"><div class="av">ዳ</div>ዳዊት መኮንን</div>
-    <div class="ct"><div class="av">ሳ</div>ሳራ ተስፋዬ</div>
-    <div class="ct"><div class="av">ዮ</div>ዮሐንስ አለሙ</div>
-  </aside>
-</div>
-
+:root{--bg:#eef2f6;--fg:#14213d;--card:#fff;--bd:#cfd8e3;--ac:#0b6e4f;--mut:#5b6b80;--hd:#14213d;--b1:rgba(11,110,79,.2);--b2:rgba(242,177,52,.22);--b3:rgba(59,130,196,.18);color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1621;--fg:#e8eef7;--card:#18222f;--bd:#2c3b4e;--ac:#4fd1a1;--mut:#9fb0c6;--hd:#1d2b3d;--b1:rgba(79,209,161,.16);--b2:rgba(242,177,52,.1);--b3:rgba(59,130,196,.16);color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI","Noto Sans Ethiopic",sans-serif}
+body::before{content:"";position:fixed;inset:-25%;z-index:-1;pointer-events:none;background:radial-gradient(circle at 25% 30%,var(--b1),transparent 35%),radial-gradient(circle at 75% 25%,var(--b2),transparent 35%),radial-gradient(circle at 55% 80%,var(--b3),transparent 40%);animation:drift 26s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(7%,5%) rotate(14deg) scale(1.12)}}
+#app{max-width:900px;margin:0 auto;padding:12px}
+header{background:var(--hd);color:#fff;padding:12px 14px;border-radius:8px;display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:14px}
+header small{display:block;font-weight:400;opacity:.8}
+button{font:inherit;background:var(--ac);color:#fff;border:0;border-radius:6px;padding:9px 14px;cursor:pointer}button:disabled{opacity:.4}
+button.o{background:transparent;color:inherit;border:1px solid currentColor}button.x{background:#c0392b}
+input,select,textarea{font:inherit;padding:8px;border:1px solid var(--bd);border-radius:6px;background:var(--card);color:var(--fg);max-width:100%}
+.mut{color:var(--mut)}.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:14px;margin-bottom:12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}.sc{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:480px}th,td{border-bottom:1px solid var(--bd);padding:7px 8px;text-align:left}th{font-size:.85rem;color:var(--mut)}td input{width:70px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.tabs button{background:var(--card);color:var(--fg);border:1px solid var(--bd)}.tabs button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.sum{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}.sum div{background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:10px 14px}.sum b{font-size:1.3rem;display:block}
+.pill{color:#fff;border-radius:99px;padding:2px 10px;font-size:.85rem}
+.bar{height:16px;border-radius:4px;background:var(--ac);min-width:2px}.bar.p{background:#3b82c4}
+.modes{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-top:16px}.modes button{padding:24px 14px;font-size:1.15rem;text-align:left;border-radius:10px}.modes small{display:block;opacity:.85;font-size:.85rem}
+.dt{position:relative;overflow:hidden;border-radius:14px;color:#fff;min-height:340px;background:linear-gradient(#0b3d2e,#1f7a4d 65%,#f2b134)}
+.sun{position:absolute;left:50%;bottom:-70px;width:150px;height:150px;margin-left:-75px;border-radius:50%;background:#ffd45e;box-shadow:0 0 0 18px rgba(255,212,94,.25),0 0 0 44px rgba(255,212,94,.12);animation:rise 3.2s cubic-bezier(.2,.7,.2,1) both}
+.lt span{position:absolute;bottom:90px;left:var(--x);font-size:var(--s);opacity:0;color:rgba(255,255,255,.6);font-family:"Noto Serif Ethiopic",serif;animation:up var(--t) linear infinite;animation-delay:var(--d)}
+.txt{position:absolute;left:0;right:0;bottom:0;padding:70px 18px 18px;background:linear-gradient(transparent,rgba(4,28,20,.88))}
+.sn{margin:0;opacity:.85}.txt h1{margin:2px 0 8px;font-size:clamp(1.3rem,5vw,2rem);line-height:1.25;font-family:"Noto Serif Ethiopic",serif;font-weight:800}
+.sl{margin:0;max-width:34em;font-family:"Noto Serif Ethiopic",serif;font-size:clamp(1.02rem,3.6vw,1.4rem);line-height:1.6;color:#ffd45e;animation:fi 1.8s ease 1.8s both}
+@keyframes rise{from{transform:translateY(130px)}}@keyframes up{0%{opacity:0;transform:translateY(0)}15%{opacity:1}100%{opacity:0;transform:translateY(-280px)}}@keyframes fi{from{opacity:0;transform:translateY(10px)}}
+@media(prefers-reduced-motion:reduce){.dt *,body::before{animation:none!important}}
+.paper{display:none;background:#fff;color:#000;border:1px solid #999;border-radius:6px;padding:24px;margin-bottom:12px}.paper.show{display:block}.paper th,.paper td{color:#000;border-color:#bbb}
+@media print{body::before{display:none}#app>*:not(.paper){display:none!important}.paper{display:block!important;border:0}.no{display:none!important}}
+</style></head><body><div id="app"></div>
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
-const posts=[
-{t:"መግቢያ፡ የዛግዌ ሥርወ መንግሥትና አራቱ ቅዱሳን",time:"ተሰክቷል · 🌍",g:"#1e3a8a,#0866FF",bt:"የዛግዌ ሥርወ መንግሥት",bs:"ማዕከሉ ላስታ (ሮሃ/ላሊበላ)",tag:"ንጉሥና ካህን",r:"6.1K",c:"ዳዊት መኮንን",ct:"በጣም ጥሩ መግቢያ ነው፤ እናመሰግናለን!",
- body:["የዛግዌ ሥርወ መንግሥት ማዕከሉን በላስታ (ሮሃ/ላሊበላ) አድርጎ ሀገሪቱን የመራ ታላቅ ሥርወ መንግሥት ነው።"],
- more:["ይምርሐነ ክርስቶስ፣ ገብረ ማርያም (ሐርቤ)፣ ላሊበላና ነዓኩቶ ለአብ ዓለማዊውን ሥልጣን ከመንፈሳዊ የክህነት አገልግሎት ጋር አጣምረው በመምራታቸው በኢትዮጵያ ኦርቶዶክስ ተዋሕዶ ቤተክርስቲያን \"አራቱ ቅዱሳን ነገሥታት\" ተብለው ይከበራሉ።"]},
-{t:"1. ቅዱስ ይምርሐነ ክርስቶስ",time:"12ኛው ክፍለ ዘመን አጋማሽ · 🌍",g:"#1e3a8a,#0866FF",bt:"የዋሻ ቤተክርስቲያን",bs:"በአክሱም ኪነ-ሕንፃ የታነጸ",tag:"“ንጉሥና ካህን”",r:"4.8K",c:"ዳዊት መኮንን",ct:"የኢትዮጵያውያን የኪነ-ሕንፃ ጥበብ ማሳያ ነው!",
- body:["<b>ዝምድና፦</b> የግርማ ሥዩም ልጅ ሲሆን ገና በወጣትነቱ መንፈሳዊ ሕይወትን መርጦ የቅስና ማዕረግ ተቀብሏል።","<b>የንግሥና ዘመን፦</b> በ12ኛው ክፍለ ዘመን አጋማሽ ለ40 ዓመታት እንደነገሠ በትውፊት ይነገራል።"],
- more:["<b>አስተዳደር፦</b> ሀገሪቱን በፍትሕ፣ በርኅራኄና በሐዋርያት ቀኖና አስተዳድሯል፤ ቅዳሴ ይቀድስ፣ ሕዝቡንም ያስተምር ነበር።","<b>Prester John፦</b> በመካከለኛው ዘመን አውሮፓውያን ዘንድ ለነበረው የ\"ንጉሥና ካህን\" የፕሪስተር ጆን አፈ ታሪክ መነሻ ከሆኑት መካከል እንደሆነ ይታመናል።","<b>ቅርስ፦</b> ከላሊበላ ከተማ በሰሜን ምሥራቅ 19 ኪ.ሜ ርቆ በሚገኝ የተፈጥሮ ዋሻ ውስጥ፣ በወይራ እንጨትና በድንጋይ ንብርብር በአክሱም ዘይቤ የተገነባውን ቤተክርስቲያን አሳንጿል።"]},
-{t:"2. ቅዱስ ገብረ ማርያም (ሐርቤ)",time:"12ኛው ክፍለ ዘመን መጨረሻ · 🌍",g:"#065f46,#059669",bt:"የትሕትና ተምሳሌት",bs:"ዙፋኑን በሰላም ያስረከበ ንጉሥ",tag:"“ዙፋኑን በሰላም ያስረከበ”",r:"3.9K",c:"ሳራ ተስፋዬ",ct:"ሥልጣንን በሰላም አሳልፎ መስጠት ለዛሬው ትውልድም ትምህርት ነው።",
- body:["<b>ዝምድና፦</b> የጃን ሥዩም ልጅ፣ የላሊበላ ታላቅ ወንድምና የነዓኩቶ ለአብ አባት ነው።","<b>መጀመሪያ፦</b> ላሊበላ ንግሥናውን ይወስድብኛል በሚል ሥጋት ወንድሙን ለስደት ዳርጓል።"],
- more:["<b>የውጭ ግንኙነት፦</b> ከሮም ሊቀ ጳጳስ ጋር ግንኙነት ለመመሥረት መልዕክተኞችን እንደላከ ይጠቀሳል።","<b>መመለስ፦</b> ተጸጽቶ ያለ ደም መፋሰስ ዙፋኑን ለላሊበላ አስረከበ፤ ቀሪ ዘመኑን በጸሎትና በምናኔ አሳለፈ።"]},
-{t:"3. ቅዱስ ላሊበላ (ገብረ መስቀል)",time:"ከ1181 – 1221 ዓ.ም. ገደማ · 🌍",g:"#9a3412,#d97706",bt:"UNESCO የዓለም ቅርስ",bs:"11ዱ ውቅር አብያተ ክርስቲያናት",tag:"“የዳግማዊት ኢየሩሳሌም መሥራች”",r:"14.2K",c:"ዮሐንስ አለሙ",ct:"ላሊበላ የመላው ዓለም ኩራት ነው!",
- body:["<b>ስያሜ፦</b> ሲወለድ ንቦች ስለከበቡት እናቱ \"ንቦች ንግሥናውን አወቁለት\" በማለት በአገውኛ ላሊበላ ብላ ሰየመችው።","<b>የንግሥና ዘመን፦</b> ለ40 ዓመታት ገደማ ሀገሪቱን በሰላምና በብልጽግና መርቷል።"],
- more:["<b>ግንባታው፦</b> ኢየሩሳሌም በሙስሊም ኃይሎች እጅ ከወደቀች በኋላ ምዕመናን በሀገራቸው እንዲሳለሙ በሮሃ \"ዳግማዊት ኢየሩሳሌምን\" ለመገንባት ወሰነ።","<b>11ዱ አብያተ ክርስቲያናት፦</b> ቤተ መድኃኔዓለም፣ ቤተ ማርያም፣ ቤተ መስቀል፣ ቤተ ደናግል፣ ቤተ ጎልጎታ፣ ቤተ ሚካኤል፣ ቤተ አማኑኤል፣ ቤተ መርቆሬዎስ፣ ቤተ አባ ሊባኖስ፣ ቤተ ገብርኤል ወሩፋኤል እና ቤተ ጊዮርጊስ።","<b>ስያሜዎች፦</b> ወንዙን \"ዮርዳኖስ\"፣ ተራራውን \"ደብረ ዘይት\" ብሎ በኢየሩሳሌም ስሞች ሰይሟል። ቦታው በ1978 ዓ.ም. (እ.ኤ.አ.) የዩኔስኮ ቅርስ ሆኖ ተመዝግቧል።"]},
-{t:"4. ቅዱስ ነዓኩቶ ለአብ",time:"13ኛው ክፍለ ዘመን መጀመሪያ · 🌍",g:"#4c1d95,#7c3aed",bt:"የዋሻ ገዳምና ጠበል",bs:"ዓመቱን ሙሉ የሚንጠባጠብ ጠበል",tag:"“ትሑቱ ባሕታዊ ንጉሥ”",r:"5.4K",c:"ቤተልሔም ጌታቸው",ct:"ገዳሙን ጎብኝቼዋለሁ፤ ጠበሉና ቅርሶቹ ልዩ ናቸው።",
- body:["<b>ዝምድና፦</b> የሐርቤ ልጅ፣ የላሊበላ የወንድም ልጅ ነው።","<b>ትሕትና፦</b> በገድሉ መሠረት ዓርብ ዓርብ የክርስቶስን ሕማም እያሰበ የእሾህ አክሊል ደፍቶ ይጸልይና ይሰግድ ነበር።"],
- more:["<b>ገዳም፦</b> ከላሊበላ ከተማ በደቡብ ምሥራቅ 6 ኪ.ሜ ርቆ በሚገኝ የተፈጥሮ ዋሻ ውስጥ ገዳሙን አንጿል።","<b>ጠበል፦</b> ከዋሻው ጣሪያ ዓመቱን ሙሉ የሚንጠባጠብ ጠበል አለ፤ ታሪካዊ መስቀሎችና ከበሮዎችም ተጠብቀው ይገኛሉ።"]}
-];
-const box=document.getElementById('posts');
-posts.forEach((p,i)=>{
-  const [a,b]=p.g.split(',');
-  const s=document.createElement('section');s.className='card';s.id='p'+i;
-  s.innerHTML=`<div class="ph"><div class="pa"><div class="av">አ</div><div><b>የኢትዮጵያ ታሪክና ቅርስ <span class="vf">✓</span></b><div class="pt">${p.time}</div></div></div></div>
-  <div class="pb"><h4>${p.t}</h4><span class="tag">${p.tag}</span>${p.body.map(x=>`<p>${x}</p>`).join('')}
-  <div class="more" id="m${i}">${p.more.map(x=>`<p>${x}</p>`).join('')}</div>
-  <button class="seemore" onclick="toggleMore(${i},this)">ተጨማሪ ይመልከቱ</button></div>
-  <div class="banner" style="background:linear-gradient(135deg,${a},${b})"><small>ቅርስ</small><h5>${p.bt}</h5><p>${p.bs}</p></div>
-  <div class="rs"><span id="lc${i}">👍❤️🙏 ${p.r}</span><span><span id="cc${i}">1</span> አስተያየቶች</span></div>
-  <div class="acts"><button class="ab" onclick="toggleLike(${i},this)">👍 ውደድ</button><button class="ab" onclick="document.getElementById('ci${i}').focus()">💬 አስተያየት</button><button class="ab" onclick="sharePage()">↗ አጋራ</button></div>
-  <div class="cm"><div id="cl${i}"><div class="ci"><div class="av">${p.c[0]}</div><div class="cbub"><b>${p.c}</b><span>${p.ct}</span></div></div></div>
-  <div class="cin"><input id="ci${i}" placeholder="አስተያየት ይጻፉ..." onkeydown="if(event.key==='Enter')addComment(${i})"><button onclick="addComment(${i})">ላክ</button></div></div>`;
-  box.appendChild(s);
-});
-function enterSite(){document.getElementById('splash').classList.add('out')}
-addEventListener('DOMContentLoaded',()=>setTimeout(enterSite,3400));
-function toggleMore(i,btn){const m=document.getElementById('m'+i);m.classList.toggle('open');btn.textContent=m.classList.contains('open')?'ያነሰ አሳይ':'ተጨማሪ ይመልከቱ'}
-function toggleLike(i,btn){const on=btn.classList.toggle('liked'),el=document.getElementById('lc'+i);btn.textContent=on?'👍 ወደውታል':'👍 ውደድ';el.dataset.base=el.dataset.base||el.textContent;el.textContent=on?'እርስዎ እና '+el.dataset.base:el.dataset.base}
-function addComment(i){const inp=document.getElementById('ci'+i),v=inp.value.trim();if(!v)return;
-  const d=document.createElement('div');d.className='ci';
-  d.innerHTML='<div class="av" style="background:#0866FF;color:#fff">እ</div><div class="cbub"><b>የamde-chat እንግዳ</b><span></span></div>';
-  d.querySelector('span').textContent=v;document.getElementById('cl'+i).appendChild(d);
-  const c=document.getElementById('cc'+i);c.textContent=+c.textContent+1;inp.value=''}
-function toggleFollow(){const b=document.getElementById('fb'),f=b.classList.toggle('p');b.textContent=f?'👍 ተከተል':'✓ ተከትለዋል'}
-function sharePage(){try{navigator.clipboard.writeText(location.href)}catch(e){}alert('የገጹ ማስፈንጠሪያ ተቀድቷል!')}
-function filterPosts(q){q=q.trim();document.querySelectorAll('#posts .card').forEach(c=>c.style.display=!q||c.textContent.includes(q)?'':'none')}
-</script>
-</body>
-</html>
+const db=supabase.createClient(CFG.url,CFG.key),app=document.getElementById('app'),YEARS=[];for(let y=2017;y<=2031;y++)YEARS.push(y);
+const W=[['Test',20,'test'],['Assign.',10,'assignment'],['Mid',20,'mid'],['Final',50,'final_exam']];
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const $=i=>document.getElementById(i).value,mail=c=>c.trim().toLowerCase()+'@school.local';
+const cls=p=>'Grade '+p.grade+(p.grade>10?' '+p.stream:'')+' - '+p.section;
+const opts=(a,s)=>a.map(x=>`<option ${x==s?'selected':''}>${x}</option>`).join('');
+const lvl=a=>a>=80?['Excellent','#2e9e5b']:a>=65?['Very Good','#3b82c4']:a>=50?['Good','#b7871a']:['Needs improvement','#c0392b'];
+let S={v:'home',y:2019,m:1,tab:'',g:9,page:0,q:'',sec:'A'},ME=null,MSG='';
+const msgBox=()=>{const m=MSG;MSG='';return m?`<p style="color:#c0392b">${esc(m)}</p>`:''};
+const go=(v,r)=>{S={...S,v,r,tab:''};MSG='';render()};
+const tabs=l=>`<div class="tabs">${l.map(t=>`<button class="${S.tab==t[0]?'on':''}" onclick="S.tab='${t[0]}';S.page=0;render()">${t[1]}</button>`).join('')}</div>`;
+const bar=t=>`<header><b>${esc(t)}<small>Debre Tabor Secondary School</small></b>${ME?'<button class="o" onclick="out()">Log out</button>':'<button class="o" onclick="go(\'home\')">Home</button>'}</header>`;
+const ysel=()=>`<div class="row"><label>Year <select onchange="S.y=+this.value;render()">${opts(YEARS,S.y)}</select></label><label>Semester <select onchange="S.m=+this.value;render()">${opts([1,2],S.m)}</select></label></div>`;
+async function api(body){const {data:{session}}=await db.auth.getSession();const r=await fetch('/api/admin',{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+session.access_token},body:JSON.stringify(body)});const j=await r.json();if(!r.ok)throw new Error(j.error||'Request failed');return j}
+async function render(){try{app.innerHTML=await V[S.v]()}catch(e){app.innerHTML=bar('Error')+`<div class="card">${esc(e.message)}</div>`}}
+async function out(){await db.auth.signOut();ME=null;S.last=null;go('home')}
+const start=r=>{S.v=r;S.tab=r=='admin'?'st':r=='teacher'?'sub':''};
+
+const V={
+home:()=>`<section class="dt"><div class="sun"></div><div class="lt" aria-hidden="true"><span style="--x:8%;--s:26px;--t:11s;--d:0s">ሀ</span><span style="--x:24%;--s:32px;--t:14s;--d:-5s">ሰ</span><span style="--x:42%;--s:24px;--t:12s;--d:-8s">በ</span><span style="--x:60%;--s:34px;--t:15s;--d:-2s">ነ</span><span style="--x:76%;--s:26px;--t:12s;--d:-6s">አ</span><span style="--x:90%;--s:30px;--t:14s;--d:-9s">ወ</span></div><div class="txt"><p class="sn">Debre Tabor Secondary School</p><h1>ደብረ ታቦር ሁለተኛ ደረጃ ትምህርት ቤት</h1><p class="sl">«በእውቀት የታነጸ፣ በስነ-ምግባር የበለጸገ ትውልድ እንገነባለን!»</p></div></section><div class="modes"><button onclick="go('login','student')">Student Mode<small>See and print your results</small></button><button onclick="go('login','teacher')">Teacher Mode<small>Subjects, marks, new students</small></button><button onclick="go('login','admin')">Admin Mode<small>Accounts, access, reports, graphs</small></button></div>`,
+login:()=>bar(S.r[0].toUpperCase()+S.r.slice(1)+' login')+`<div class="card"><div class="row"><input id="i" placeholder="User ID" autocomplete="username"></div><div class="row"><input id="p" placeholder="Password" type="password" autocomplete="current-password" ${S.r=='student'?'inputmode="numeric"':''}></div><button onclick="doLogin()">Open</button><p id="er" style="color:#c0392b"></p></div>`,
+student,teacher,admin};
+const fail=m=>{document.getElementById('er').textContent=m};
+async function doLogin(){const {data,error}=await db.auth.signInWithPassword({email:mail($('i')),password:$('p')});
+ if(error)return fail('ID or password is wrong. Check both and try again.');
+ const {data:pr}=await db.from('profiles').select('*').eq('id',data.user.id).single();
+ if(!pr||pr.role!=S.r){await db.auth.signOut();return fail('This ID does not belong to this mode.')}
+ if(!pr.active){await db.auth.signOut();return fail('This account is closed. Ask the school admin to open it.')}
+ ME=pr;start(pr.role);render()}
+
+async function student(){let h=bar(ME.full_name)+`<p class="mut">${ME.code} - ${cls(ME)}</p>`+ysel();
+ const {data:r,error}=await db.rpc('my_result',{p_year:S.y,p_sem:S.m});
+ if(error)return h+`<div class="card">${esc(error.message)}</div>`;
+ if(r&&r.closed)return h+'<div class="card">Results are closed by the school admin right now. Please check again later.</div>';
+ if(!r||!r.complete)return h+'<div class="card">Results for this year and semester are not complete yet.</div>';
+ const l=lvl(r.average),th=W.map(w=>`<th>${w[0]} ${w[1]}%</th>`).join(''),tr=r.rows.map(x=>`<tr><td>${esc(x.subject)}</td>${W.map(w=>`<td>${x[w[2]]}</td>`).join('')}<td><b>${x.total}</b></td></tr>`).join('');
+ return h+`<div class="card sc"><table><tr><th>Subject</th>${th}<th>Total</th></tr>${tr}</table></div><div class="sum"><div>Total<b>${r.total}</b></div><div>Average<b>${r.average}%</b></div><div>Rank in class<b>${r.rank}</b></div><div>Status<b>${r.status}</b></div><div>Level<span class="pill" style="background:${l[1]}">${l[0]}</span></div></div><div class="row"><button onclick="window.print()">Download / print my result (PDF)</button></div><p class="mut">In the print window choose "Save as PDF" to download.</p>
+ <div class="paper"><h2>Debre Tabor Secondary School</h2><p>Student result card - Year ${S.y}, Semester ${S.m}</p><p>Name: <b>${esc(ME.full_name)}</b><br>ID: ${ME.code} - ${cls(ME)}</p><table><tr><th>Subject</th>${th}<th>Total</th></tr>${tr}</table><p>Total: <b>${r.total}</b> - Average: <b>${r.average}%</b> - Rank: <b>${r.rank}</b> - Status: <b>${r.status}</b></p><p style="margin-top:36px">Teacher signature: ____________ Director signature and stamp: ____________</p></div>`}
+
+function stForm(){const g=S.g;return`<div class="card"><b>Register a student</b><div class="row"><input id="nm" placeholder="Full name"><select id="sx"><option>M</option><option>F</option></select><select id="gd" onchange="S.g=+this.value;render()">${opts([9,10,11,12],g)}</select><select id="sc">${opts(['A','B','C','D','E'])}</select>${g>10?'<select id="sm"><option>Natural</option><option>Social</option></select>':''}<button onclick="addSt()">Add student</button></div><p class="mut">The system creates the ID and the 6-digit password.</p></div>`}
+function resBox(){const o=S.last;if(!o)return'';return`<div class="paper show"><b>New accounts - give each person their own line</b><div class="sc"><table><tr><th>ID</th><th>Name</th><th>Password</th></tr>${o.map(u=>u.error?`<tr><td colspan="3">${esc(u.name)}: ${esc(u.error)}</td></tr>`:`<tr><td>${u.code}</td><td>${esc(u.name)}</td><td>${u.password}</td></tr>`).join('')}</table></div><button class="no" onclick="window.print()">Print this sheet</button></div>`}
+async function createUsers(items){try{const out=[];for(let i=0;i<items.length;i+=14){out.push(...(await api({action:'create',items:items.slice(i,i+14)})).users)}S.last=out}catch(e){MSG=e.message}render()}
+async function addSt(){const n=$('nm').trim();if(!n)return;const e=document.getElementById('sm');await createUsers([{role:'student',full_name:n,sex:$('sx'),grade:+$('gd'),section:$('sc'),stream:e?e.value:'All'}])}
+
+async function teacher(){let h=bar(ME.full_name)+tabs([['sub','My subjects'],['mk','Enter marks'],['ad','Add student']])+msgBox();
+ if(S.tab=='ad')return h+resBox()+stForm();
+ const {data:mine}=await db.from('subjects').select('*').eq('teacher_id',ME.id).order('grade').order('name');
+ if(S.tab=='sub'){const g=S.g;return h+`<div class="card"><b>Add a subject</b><div class="row"><input id="sn" placeholder="Subject name"><select id="sg" onchange="S.g=+this.value;render()">${opts([9,10,11,12],g)}</select>${g>10?'<select id="ss"><option>All</option><option>Natural</option><option>Social</option></select>':''}<button onclick="addSub()">Add subject</button></div></div><div class="card sc"><table><tr><th>Subject</th><th>Grade</th><th>Stream</th><th></th></tr>${(mine||[]).map(b=>`<tr><td>${esc(b.name)}</td><td>${b.grade}</td><td>${b.stream}</td><td><button class="x" onclick="delSub(${b.id})">Delete</button></td></tr>`).join('')||'<tr><td colspan="4">No subjects yet. Add the subjects you teach.</td></tr>'}</table></div>`}
+ const b=(mine||[]).find(x=>x.id==S.sb)||(mine||[])[0];if(!b)return h+'<div class="card">Add a subject first.</div>';S.sb=b.id;
+ const {data:st}=await db.from('settings').select('*').single();
+ let q=db.from('profiles').select('id,code,full_name').eq('role','student').eq('grade',b.grade).eq('section',S.sec).order('full_name');if(b.stream!='All')q=q.eq('stream',b.stream);
+ const {data:stu}=await q,ids=(stu||[]).map(s=>s.id);
+ const {data:mk}=ids.length?await db.from('marks').select('*').eq('subject_id',b.id).eq('year',S.y).eq('semester',S.m).in('student_id',ids):{data:[]};
+ const M=Object.fromEntries((mk||[]).map(x=>[x.student_id,x])),dis=st.entry_open?'':'disabled';
+ return h+`<div class="row"><select onchange="S.sb=+this.value;render()">${mine.map(x=>`<option value="${x.id}" ${x.id==b.id?'selected':''}>${esc(x.name)} - Grade ${x.grade} ${x.stream}</option>`).join('')}</select><label>Section <select onchange="S.sec=this.value;render()">${opts(['A','B','C','D','E'],S.sec)}</select></label></div>`+ysel()+(st.entry_open?'':'<div class="card">Marks entry is closed by the admin. You can view marks but not change them.</div>')+`<div class="card sc"><table><tr><th>Student</th>${W.map(w=>`<th>${w[0]} /${w[1]}</th>`).join('')}<th>Total (auto)</th></tr>${(stu||[]).map(s=>{const m=M[s.id]||{};return`<tr><td>${esc(s.full_name)}</td>${W.map(w=>`<td><input type="number" step="any" min="0" max="${w[1]}" value="${m[w[2]]??''}" ${dis} onchange="setMk('${s.id}',${b.id},'${w[2]}',this.value,${w[1]})"></td>`).join('')}<td id="t${s.id}">${m.total??'-'}</td></tr>`}).join('')||'<tr><td colspan="6">No students in this section.</td></tr>'}</table></div><p class="mut">Marks save when you leave a box. The total is calculated by the system.</p>`}
+async function setMk(sid,bid,f,v,max){const val=v===''?null:Math.max(0,Math.min(max,+v));const {data,error}=await db.from('marks').upsert({year:S.y,semester:S.m,student_id:sid,subject_id:bid,[f]:val},{onConflict:'year,semester,student_id,subject_id'}).select('total').single();if(error){alert(error.message);return}document.getElementById('t'+sid).textContent=data.total??'-'}
+async function addSub(){const n=$('sn').trim();if(!n)return;const e=document.getElementById('ss'),{error}=await db.from('subjects').insert({name:n,grade:+$('sg'),stream:e?e.value:'All',teacher_id:ME.id});if(error)MSG=error.message;render()}
+async function delSub(id){const {error}=await db.from('subjects').delete().eq('id',id);if(error)MSG=error.message;render()}
+
+async function admin(){let h=bar('Admin')+tabs([['st','Students'],['tc','Teachers'],['ac','Access'],['rp','Report'],['gr','Graph']])+msgBox();
+ if(S.tab=='st')return h+resBox()+stForm()+`<div class="card"><b>Register many students</b><p class="mut">One per line: Full name, M or F, grade, section, stream (Natural or Social for grades 11-12)</p><textarea id="bk" rows="4" style="width:100%"></textarea><div class="row"><button onclick="bulk()">Create accounts</button></div></div>`+await stList();
+ if(S.tab=='tc')return h+resBox()+await tcList();
+ if(S.tab=='ac')return h+await acView();
+ if(S.tab=='rp')return h+await rpView();
+ return h+await grView()}
+async function stList(){const PS=50,qs=S.q.replace(/[,%()]/g,'');let q=db.from('profiles').select('*',{count:'exact'}).eq('role','student').order('code').range(S.page*PS,S.page*PS+PS-1);if(qs)q=q.or(`full_name.ilike.%${qs}%,code.ilike.%${qs}%`);
+ const {data,count}=await q;S.rows=data||[];
+ return`<div class="card"><div class="row"><input id="qq" value="${esc(S.q)}" placeholder="Search name or ID"><button onclick="S.q=$('qq');S.page=0;render()">Search</button><span class="mut">${count??0} students</span></div><div class="sc"><table><tr><th>ID</th><th>Name</th><th>Class</th><th></th></tr>${S.rows.map((p,i)=>`<tr><td>${p.code}</td><td>${esc(p.full_name)}</td><td>${cls(p)}</td><td><button class="${p.active?'o':'x'}" onclick="setActive(${i},${!p.active})">${p.active?'Open':'Closed'}</button> <button class="o" onclick="newPw(${i})">New password</button></td></tr>`).join('')}</table></div><div class="row"><button class="o" ${S.page?'':'disabled'} onclick="S.page--;render()">Previous</button><button class="o" ${(S.page+1)*PS<(count||0)?'':'disabled'} onclick="S.page++;render()">Next</button></div></div>`}
+async function bulk(){const items=$('bk').split('\n').map(l=>l.split(',').map(x=>x.trim())).filter(a=>a[0]).map(a=>({role:'student',full_name:a[0],sex:(a[1]||'').toUpperCase()||null,grade:+a[2],section:(a[3]||'A').toUpperCase(),stream:a[4]||'All'}));if(items.length)await createUsers(items)}
+async function setActive(i,v){const {error}=await db.from('profiles').update({active:v}).eq('id',S.rows[i].id);if(error)MSG=error.message;render()}
+async function newPw(i){const p=S.rows[i];try{const r=await api({action:'setPassword',code:p.code});S.last=[{code:p.code,name:p.full_name,password:r.password}]}catch(e){MSG=e.message}render()}
+async function tcList(){const {data}=await db.from('profiles').select('*').eq('role','teacher').order('code');S.rows=data||[];
+ return`<div class="card"><b>Register a teacher</b><div class="row"><input id="tn" placeholder="Teacher name"><button onclick="addTc()">Add teacher</button></div></div><div class="card sc"><table><tr><th>ID</th><th>Name</th><th>New password</th><th></th></tr>${S.rows.map((t,i)=>`<tr><td><input id="ti${i}" value="${esc(t.code)}" size="7"></td><td>${esc(t.full_name)}</td><td><input id="tp${i}" placeholder="leave empty" size="10"></td><td><button onclick="saveTc(${i})">Save</button> <button class="${t.active?'o':'x'}" onclick="setActive(${i},${!t.active})">${t.active?'Open':'Closed'}</button></td></tr>`).join('')}</table></div>`}
+async function addTc(){const n=$('tn').trim();if(n)await createUsers([{role:'teacher',full_name:n}])}
+async function saveTc(i){const t=S.rows[i],c=$('ti'+i).trim().toUpperCase(),p=$('tp'+i).trim();if(!c||(p&&p.length<6)){MSG='The ID cannot be empty and a new password needs 6 or more characters.';return render()}
+ try{await api({action:'setUser',code:t.code,newCode:c,password:p||undefined});S.last=p?[{code:c,name:t.full_name,password:p}]:null}catch(e){MSG=e.message}render()}
+async function acView(){const {data:s}=await db.from('settings').select('*').single();const tg=(k,t,d)=>`<div class="card"><b>${t}</b><p class="mut">${d}</p><button class="${s[k]?'':'x'}" onclick="setSet('${k}',${!s[k]})">${s[k]?'Open - tap to close':'Closed - tap to open'}</button></div>`;
+ return tg('results_open','Student results','When closed, students can log in but cannot see results. Open it again here at any time.')+tg('entry_open','Teacher marks entry','When closed, teachers can view marks but cannot change them.')}
+async function setSet(k,v){const {error}=await db.from('settings').update({[k]:v}).eq('id',1);if(error)MSG=error.message;render()}
+async function rpView(){const {data,error}=await db.rpc('class_report',{p_year:S.y,p_sem:S.m,p_grade:S.g,p_section:S.sec});
+ return ysel()+`<div class="row"><label>Grade <select onchange="S.g=+this.value;render()">${opts([9,10,11,12],S.g)}</select></label><label>Section <select onchange="S.sec=this.value;render()">${opts(['A','B','C','D','E'],S.sec)}</select></label></div>`+(error?`<div class="card">${esc(error.message)}</div>`:`<div class="card sc"><table><tr><th>Rank</th><th>ID</th><th>Name</th><th>Stream</th><th>Average</th><th>Status</th></tr>${(data||[]).map(r=>`<tr><td>${r.class_rank}</td><td>${r.code}</td><td>${esc(r.full_name)}</td><td>${r.stream}</td><td>${r.average}</td><td>${r.status}</td></tr>`).join('')||'<tr><td colspan="6">No complete results for this class yet.</td></tr>'}</table></div>`)}
+async function grView(){const {data}=await db.from('year_stats').select('*');if(!data||!data.length)return'<div class="card">No results entered yet.</div>';
+ const n=data.length,b=data.reduce((p,c)=>c.avg_mark>p.avg_mark?c:p),d=n>1?data[n-1].avg_mark-data[n-2].avg_mark:0;
+ return`<div class="card"><b>${n>1?(d>=0?'Results are rising':'Results are falling'):'Only one year so far'}</b><p class="mut">Best year: ${b.year} (average ${b.avg_mark}%).${n>1?' Change from last year: '+(d>=0?'+':'')+d.toFixed(1)+' points.':''}</p>${data.map(r=>`<div class="row"><span style="width:44px">${r.year}</span><div style="flex:1"><div class="bar" style="width:${r.avg_mark}%"></div><div class="bar p" style="width:${r.pass_pct}%;margin-top:3px"></div></div><span class="mut" style="width:130px">${r.avg_mark}% avg, ${r.pass_pct}% pass</span></div>`).join('')}<p class="mut">Green: average mark. Blue: share of students at or above 50%.</p></div>`}
+
+(async()=>{try{const {data:{session}}=await db.auth.getSession();if(session){const {data:pr}=await db.from('profiles').select('*').eq('id',session.user.id).single();if(pr&&pr.active){ME=pr;start(pr.role)}}}catch(e){}render()})();
+</script></body></html>
