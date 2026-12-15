@@ -1,863 +1,124 @@
-<!DOCTYPE html>
-<html lang="am">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Debre Tabor Secondary School - Results Portal</title>
-<link rel="preconnect" href="https://googleapis.com">
-<link rel="preconnect" href="https://gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://googleapis.com">
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Debre Tabor Secondary School - Results</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Ethiopic:wght@600;800&display=swap">
 <style>
-:root {
-  --bg: #eef2f6;
-  --fg: #14213d;
-  --card: rgba(255, 255, 255, 0.94);
-  --bd: #cfd8e3;
-  --ac: #0b6e4f;
-  --ac2: #f2b134;
-  --mut: #5b6b80;
-  --hd: #0b3d2e;
-  --b1: rgba(11, 110, 79, 0.22);
-  --b2: rgba(242, 177, 52, 0.25);
-  --b3: rgba(59, 130, 196, 0.2);
-  --shadow: 0 10px 25px -5px rgba(20, 33, 61, 0.09);
-  color-scheme: light;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0b111a;
-    --fg: #e8eef7;
-    --card: rgba(24, 34, 47, 0.92);
-    --bd: #2c3b4e;
-    --ac: #4fd1a1;
-    --ac2: #ffd45e;
-    --mut: #9fb0c6;
-    --hd: #12263a;
-    --b1: rgba(79, 209, 161, 0.16);
-    --b2: rgba(242, 177, 52, 0.12);
-    --b3: rgba(59, 130, 196, 0.16);
-    --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.45);
-    color-scheme: dark;
-  }
-}
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--fg);
-  font: 16px/1.55 "Noto Sans Ethiopic", system-ui, -apple-system, sans-serif;
-  min-height: 100vh;
-  overflow-x: hidden;
-}
-body::before {
-  content: "";
-  position: fixed;
-  inset: -25%;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(circle at 20% 25%, var(--b1), transparent 38%),
-    radial-gradient(circle at 80% 20%, var(--b2), transparent 38%),
-    radial-gradient(circle at 50% 85%, var(--b3), transparent 42%);
-  animation: drift 24s ease-in-out infinite alternate;
-}
-@keyframes drift {
-  to { transform: translate(6%, 4%) rotate(12deg) scale(1.1); }
-}
-
-#app {
-  max-width: 980px;
-  margin: 0 auto;
-  padding: 14px;
-  animation: pageFade 0.35s ease-out;
-}
-@keyframes pageFade {
-  from { opacity: 0; transform: translateY(6px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-/* Header & Notification Bell */
-header {
-  background: linear-gradient(135deg, var(--hd), #14533c);
-  color: #fff;
-  padding: 14px 18px;
-  border-radius: 14px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 14px;
-  box-shadow: var(--shadow);
-  position: relative;
-}
-header b { font-size: 1.12rem; }
-header small { display: block; font-weight: 400; opacity: 0.85; font-size: 0.84rem; }
-
-.bell-btn {
-  position: relative;
-  background: rgba(255, 255, 255, 0.14);
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  color: #fff;
-  padding: 8px 12px;
-  border-radius: 10px;
-  font-size: 1.1rem;
-}
-.bell-count {
-  position: absolute;
-  top: -6px;
-  right: -6px;
-  background: #ef4444;
-  color: #fff;
-  font-size: 0.72rem;
-  font-weight: 800;
-  padding: 1px 6px;
-  border-radius: 99px;
-  animation: pulseBadge 2s infinite;
-}
-@keyframes pulseBadge {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.18); }
-}
-
-/* Reminder Drawer */
-.drawer {
-  background: var(--card);
-  border: 2px solid var(--ac2);
-  border-radius: 14px;
-  padding: 16px;
-  margin-bottom: 14px;
-  box-shadow: 0 14px 30px rgba(0,0,0,0.18);
-  animation: slideDown 0.3s ease;
-}
-@keyframes slideDown {
-  from { opacity: 0; transform: translateY(-10px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-/* Live Ticker Bar */
-.notice-bar {
-  background: linear-gradient(90deg, rgba(242, 177, 52, 0.18), rgba(11, 110, 79, 0.14));
-  border: 1px solid var(--ac2);
-  border-radius: 10px;
-  padding: 10px 14px;
-  margin-bottom: 14px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 0.92rem;
-}
-.notice-badge {
-  background: var(--ac2);
-  color: #14213d;
-  font-weight: 800;
-  padding: 2px 10px;
-  border-radius: 99px;
-  font-size: 0.78rem;
-  white-space: nowrap;
-}
-
-/* Buttons & Inputs */
-button {
-  font: inherit;
-  font-weight: 600;
-  background: var(--ac);
-  color: #fff;
-  border: 0;
-  border-radius: 8px;
-  padding: 9px 16px;
-  cursor: pointer;
-  transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.15s ease;
-}
-button:hover:not(:disabled) {
-  transform: translateY(-1px);
-  filter: brightness(1.06);
-  box-shadow: 0 4px 12px rgba(11, 110, 79, 0.25);
-}
-button:disabled { opacity: 0.45; cursor: not-allowed; }
-button.o { background: transparent; color: inherit; border: 1px solid currentColor; }
-button.x { background: #dc2626; }
-button.sec { background: #2563eb; }
-
-input, select, textarea {
-  font: inherit;
-  padding: 9px 12px;
-  border: 1px solid var(--bd);
-  border-radius: 8px;
-  background: var(--card);
-  color: var(--fg);
-  max-width: 100%;
-}
-input:focus, select:focus, textarea:focus {
-  outline: none;
-  border-color: var(--ac);
-  box-shadow: 0 0 0 3px var(--b1);
-}
-
-.mut { color: var(--mut); }
-.card {
-  background: var(--card);
-  backdrop-filter: blur(8px);
-  border: 1px solid var(--bd);
-  border-radius: 14px;
-  padding: 18px;
-  margin-bottom: 14px;
-  box-shadow: var(--shadow);
-}
-.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 10px 0; }
-.sc { overflow-x: auto; border-radius: 8px; }
-
-/* Tables */
-table { border-collapse: collapse; width: 100%; min-width: 520px; }
-th, td { border-bottom: 1px solid var(--bd); padding: 10px; text-align: left; }
-th { font-size: 0.84rem; color: var(--mut); background: rgba(127,127,127,0.06); }
-tr:hover td { background: rgba(11, 110, 79, 0.04); }
-td input { width: 68px; text-align: center; padding: 6px; font-weight: 700; }
-
-/* Tabs */
-.tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
-.tabs button { background: var(--card); color: var(--fg); border: 1px solid var(--bd); }
-.tabs button.on { background: var(--ac); color: #fff; border-color: var(--ac); }
-
-/* Summary Stat Boxes */
-.sum { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin: 14px 0; }
-.sum div {
-  background: var(--card);
-  border: 1px solid var(--bd);
-  border-radius: 12px;
-  padding: 14px 16px;
-  box-shadow: var(--shadow);
-  position: relative;
-  overflow: hidden;
-}
-.sum div::after {
-  content: "";
-  position: absolute;
-  left: 0; top: 0; bottom: 0; width: 4px;
-  background: var(--ac);
-}
-.sum b { font-size: 1.45rem; display: block; margin-top: 2px; }
-
-.pill { color: #fff; border-radius: 99px; padding: 3px 11px; font-size: 0.82rem; font-weight: 600; display: inline-block; }
-.bar-wrap { background: rgba(127,127,127,0.16); border-radius: 6px; height: 14px; width: 100%; overflow: hidden; }
-.bar { height: 100%; border-radius: 6px; background: linear-gradient(90deg, var(--ac), #2e9e5b); transition: width 0.7s ease; }
-.bar.p { background: linear-gradient(90deg, #2563eb, #60a5fa); }
-
-/* Hero / Home Banner with Rich Multi-Layer Animations */
-.dt {
-  position: relative;
-  overflow: hidden;
-  border-radius: 18px;
-  color: #fff;
-  min-height: 370px;
-  background: linear-gradient(165deg, #06241b 0%, #11593a 55%, #d99b26 100%);
-  box-shadow: 0 18px 36px -10px rgba(7, 42, 32, 0.45);
-}
-.cloud {
-  position: absolute;
-  top: var(--y);
-  left: -180px;
-  width: var(--w);
-  height: 36px;
-  background: rgba(255, 255, 255, 0.12);
-  border-radius: 99px;
-  filter: blur(2px);
-  animation: floatCloud var(--spd) linear infinite;
-  animation-delay: var(--d);
-}
-@keyframes floatCloud {
-  from { transform: translateX(0); }
-  to { transform: translateX(calc(100vw + 360px)); }
-}
-.mountains {
-  position: absolute;
-  bottom: 0; left: 0; right: 0;
-  height: 150px;
-  background: linear-gradient(to top, rgba(4, 24, 18, 0.96), rgba(8, 45, 34, 0.65));
-  clip-path: polygon(0% 100%, 0% 62%, 16% 34%, 34% 66%, 54% 25%, 75% 60%, 91% 36%, 100% 55%, 100% 100%);
-  z-index: 1;
-}
-.sun {
-  position: absolute;
-  left: 50%;
-  bottom: -55px;
-  width: 170px;
-  height: 170px;
-  margin-left: -85px;
-  border-radius: 50%;
-  background: radial-gradient(circle, #fff7cc 10%, #ffd45e 65%, #f2b134 100%);
-  box-shadow: 0 0 0 24px rgba(255, 212, 94, 0.22), 0 0 0 54px rgba(255, 212, 94, 0.1), 0 0 75px rgba(255, 212, 94, 0.65);
-  animation: rise 2.6s cubic-bezier(0.2, 0.8, 0.2, 1) both, sunPulse 4.5s ease-in-out infinite alternate 2.6s;
-}
-@keyframes rise { from { transform: translateY(140px) scale(0.8); opacity: 0.3; } }
-@keyframes sunPulse { to { transform: scale(1.07); } }
-
-.lt span {
-  position: absolute;
-  bottom: 85px;
-  left: var(--x);
-  font-size: var(--s);
-  opacity: 0;
-  color: rgba(255, 255, 255, 0.68);
-  font-family: "Noto Serif Ethiopic", serif;
-  animation: up var(--t) linear infinite;
-  animation-delay: var(--d);
-  user-select: none;
-}
-@keyframes up {
-  0% { opacity: 0; transform: translateY(0) rotate(0deg); }
-  20% { opacity: 0.78; }
-  80% { opacity: 0.5; }
-  100% { opacity: 0; transform: translateY(-295px) rotate(18deg); }
-}
-
-.txt {
-  position: absolute;
-  left: 0; right: 0; bottom: 0;
-  z-index: 2;
-  padding: 80px 22px 22px;
-  background: linear-gradient(transparent, rgba(4, 24, 18, 0.94));
-}
-.emblem {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: rgba(255, 255, 255, 0.14);
-  backdrop-filter: blur(6px);
-  border: 1px solid rgba(255, 212, 94, 0.45);
-  padding: 4px 12px;
-  border-radius: 99px;
-  font-size: 0.85rem;
-  margin-bottom: 8px;
-}
-.txt h1 {
-  margin: 2px 0 8px;
-  font-size: clamp(1.35rem, 5vw, 2.15rem);
-  line-height: 1.25;
-  font-family: "Noto Serif Ethiopic", serif;
-  font-weight: 800;
-}
-.sl {
-  margin: 0;
-  max-width: 38em;
-  font-family: "Noto Serif Ethiopic", serif;
-  font-size: clamp(1rem, 3.5vw, 1.3rem);
-  line-height: 1.6;
-  color: #ffd45e;
-  transition: opacity 0.4s ease;
-}
-
-/* Mode Selector Cards */
-.modes {
-  display: grid;
-  gap: 14px;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  margin-top: 16px;
-}
-.modes button {
-  padding: 22px 18px;
-  font-size: 1.12rem;
-  text-align: left;
-  border-radius: 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  box-shadow: var(--shadow);
-}
-.modes button.m-stu { background: linear-gradient(135deg, #0b6e4f, #15803d); }
-.modes button.m-tch { background: linear-gradient(135deg, #1d4ed8, #2563eb); }
-.modes button.m-adm { background: linear-gradient(135deg, #1e293b, #334155); }
-.modes small { display: block; opacity: 0.9; font-size: 0.85rem; font-weight: 400; }
-
-/* Animated Circular Gauge */
-.ring-box {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-.ring {
-  width: 68px;
-  height: 68px;
-  border-radius: 50%;
-  background: conic-gradient(var(--ac) calc(var(--pct) * 1%), rgba(127,127,127,0.2) 0);
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-}
-.ring span {
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
-  background: var(--card);
-  display: grid;
-  place-items: center;
-  font-weight: 800;
-  font-size: 0.9rem;
-}
-
-/* Toast Notification */
-#toast {
-  position: fixed;
-  top: 18px;
-  right: 18px;
-  z-index: 9999;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  pointer-events: none;
-}
-.toast-item {
-  background: #14213d;
-  color: #fff;
-  padding: 12px 18px;
-  border-radius: 10px;
-  border-left: 4px solid var(--ac2);
-  box-shadow: 0 10px 25px rgba(0,0,0,0.28);
-  font-size: 0.92rem;
-  animation: toastIn 0.3s ease, toastOut 0.3s ease 3.2s forwards;
-}
-@keyframes toastIn { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: translateX(0); } }
-@keyframes toastOut { to { opacity: 0; transform: translateY(-10px); } }
-
-#confetti { position: fixed; inset: 0; pointer-events: none; z-index: 9998; }
-
-.paper {
-  display: none;
-  background: #fff;
-  color: #000;
-  border: 2px solid #14213d;
-  border-radius: 8px;
-  padding: 28px;
-  margin-bottom: 14px;
-}
-.paper.show { display: block; }
-.paper th, .paper td { color: #000; border-color: #999; }
-@media print {
-  body::before, #toast, #confetti { display: none !important; }
-  #app > *:not(.paper) { display: none !important; }
-  .paper { display: block !important; border: 1px solid #000; box-shadow: none; }
-  .no { display: none !important; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .dt *, body::before, .bell-count { animation: none !important; }
-}
-</style>
-</head>
-<body>
-<div id="toast"></div>
-<canvas id="confetti"></canvas>
-<div id="app"></div>
-
-<script src="config.js" onerror="window.NO_CFG=true"></script>
-<script src="https://jsdelivr.net" onerror="window.NO_SB=true"></script>
+:root{--bg:#eef2f6;--fg:#14213d;--card:#fff;--bd:#cfd8e3;--ac:#0b6e4f;--mut:#5b6b80;--hd:#14213d;--b1:rgba(11,110,79,.2);--b2:rgba(242,177,52,.22);--b3:rgba(59,130,196,.18);color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1621;--fg:#e8eef7;--card:#18222f;--bd:#2c3b4e;--ac:#4fd1a1;--mut:#9fb0c6;--hd:#1d2b3d;--b1:rgba(79,209,161,.16);--b2:rgba(242,177,52,.1);--b3:rgba(59,130,196,.16);color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI","Noto Sans Ethiopic",sans-serif}
+body::before{content:"";position:fixed;inset:-25%;z-index:-1;pointer-events:none;background:radial-gradient(circle at 25% 30%,var(--b1),transparent 35%),radial-gradient(circle at 75% 25%,var(--b2),transparent 35%),radial-gradient(circle at 55% 80%,var(--b3),transparent 40%);animation:drift 26s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(7%,5%) rotate(14deg) scale(1.12)}}
+#app{max-width:900px;margin:0 auto;padding:12px}
+header{background:var(--hd);color:#fff;padding:12px 14px;border-radius:8px;display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:14px}
+header small{display:block;font-weight:400;opacity:.8}
+button{font:inherit;background:var(--ac);color:#fff;border:0;border-radius:6px;padding:9px 14px;cursor:pointer}button:disabled{opacity:.4}
+button.o{background:transparent;color:inherit;border:1px solid currentColor}button.x{background:#c0392b}
+input,select,textarea{font:inherit;padding:8px;border:1px solid var(--bd);border-radius:6px;background:var(--card);color:var(--fg);max-width:100%}
+.mut{color:var(--mut)}.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:14px;margin-bottom:12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}.sc{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:480px}th,td{border-bottom:1px solid var(--bd);padding:7px 8px;text-align:left}th{font-size:.85rem;color:var(--mut)}td input{width:70px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.tabs button{background:var(--card);color:var(--fg);border:1px solid var(--bd)}.tabs button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.sum{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}.sum div{background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:10px 14px}.sum b{font-size:1.3rem;display:block}
+.pill{color:#fff;border-radius:99px;padding:2px 10px;font-size:.85rem}
+.bar{height:16px;border-radius:4px;background:var(--ac);min-width:2px}.bar.p{background:#3b82c4}
+.modes{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-top:16px}.modes button{padding:24px 14px;font-size:1.15rem;text-align:left;border-radius:10px}.modes small{display:block;opacity:.85;font-size:.85rem}
+.dt{position:relative;overflow:hidden;border-radius:14px;color:#fff;min-height:340px;background:linear-gradient(#0b3d2e,#1f7a4d 65%,#f2b134)}
+.sun{position:absolute;left:50%;bottom:-70px;width:150px;height:150px;margin-left:-75px;border-radius:50%;background:#ffd45e;box-shadow:0 0 0 18px rgba(255,212,94,.25),0 0 0 44px rgba(255,212,94,.12);animation:rise 3.2s cubic-bezier(.2,.7,.2,1) both}
+.lt span{position:absolute;bottom:90px;left:var(--x);font-size:var(--s);opacity:0;color:rgba(255,255,255,.6);font-family:"Noto Serif Ethiopic",serif;animation:up var(--t) linear infinite;animation-delay:var(--d)}
+.txt{position:absolute;left:0;right:0;bottom:0;padding:70px 18px 18px;background:linear-gradient(transparent,rgba(4,28,20,.88))}
+.sn{margin:0;opacity:.85}.txt h1{margin:2px 0 8px;font-size:clamp(1.3rem,5vw,2rem);line-height:1.25;font-family:"Noto Serif Ethiopic",serif;font-weight:800}
+.sl{margin:0;max-width:34em;font-family:"Noto Serif Ethiopic",serif;font-size:clamp(1.02rem,3.6vw,1.4rem);line-height:1.6;color:#ffd45e;animation:fi 1.8s ease 1.8s both}
+@keyframes rise{from{transform:translateY(130px)}}@keyframes up{0%{opacity:0;transform:translateY(0)}15%{opacity:1}100%{opacity:0;transform:translateY(-280px)}}@keyframes fi{from{opacity:0;transform:translateY(10px)}}
+@media(prefers-reduced-motion:reduce){.dt *,body::before{animation:none!important}}
+.paper{display:none;background:#fff;color:#000;border:1px solid #999;border-radius:6px;padding:24px;margin-bottom:12px}.paper.show{display:block}.paper th,.paper td{color:#000;border-color:#bbb}
+@media print{body::before{display:none}#app>*:not(.paper){display:none!important}.paper{display:block!important;border:0}.no{display:none!important}}
+</style></head><body><div id="app"></div>
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
-// Safe Client Initialization
-const HAS_DB = typeof CFG !== 'undefined' && CFG && CFG.url && CFG.key && typeof supabase !== 'undefined';
-const db = HAS_DB ? supabase.createClient(CFG.url, CFG.key) : null;
+const db=supabase.createClient(CFG.url,CFG.key),app=document.getElementById('app'),YEARS=[];for(let y=2017;y<=2031;y++)YEARS.push(y);
+const W=[['Test',20,'test'],['Assign.',10,'assignment'],['Mid',20,'mid'],['Final',50,'final_exam']];
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const $=i=>document.getElementById(i).value,mail=c=>c.trim().toLowerCase()+'@school.local';
+const cls=p=>'Grade '+p.grade+(p.grade>10?' '+p.stream:'')+' - '+p.section;
+const opts=(a,s)=>a.map(x=>`<option ${x==s?'selected':''}>${x}</option>`).join('');
+const lvl=a=>a>=80?['Excellent','#2e9e5b']:a>=65?['Very Good','#3b82c4']:a>=50?['Good','#b7871a']:['Needs improvement','#c0392b'];
+let S={v:'home',y:2019,m:1,tab:'',g:9,page:0,q:'',sec:'A'},ME=null,MSG='';
+const msgBox=()=>{const m=MSG;MSG='';return m?`<p style="color:#c0392b">${esc(m)}</p>`:''};
+const go=(v,r)=>{S={...S,v,r,tab:''};MSG='';render()};
+const tabs=l=>`<div class="tabs">${l.map(t=>`<button class="${S.tab==t[0]?'on':''}" onclick="S.tab='${t[0]}';S.page=0;render()">${t[1]}</button>`).join('')}</div>`;
+const bar=t=>`<header><b>${esc(t)}<small>Debre Tabor Secondary School</small></b>${ME?'<button class="o" onclick="out()">Log out</button>':'<button class="o" onclick="go(\'home\')">Home</button>'}</header>`;
+const ysel=()=>`<div class="row"><label>Year <select onchange="S.y=+this.value;render()">${opts(YEARS,S.y)}</select></label><label>Semester <select onchange="S.m=+this.value;render()">${opts([1,2],S.m)}</select></label></div>`;
+async function api(body){const {data:{session}}=await db.auth.getSession();const r=await fetch('/api/admin',{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+session.access_token},body:JSON.stringify(body)});const j=await r.json();if(!r.ok)throw new Error(j.error||'Request failed');return j}
+async function render(){try{app.innerHTML=await V[S.v]()}catch(e){app.innerHTML=bar('Error')+`<div class="card">${esc(e.message)}</div>`}}
+async function out(){await db.auth.signOut();ME=null;S.last=null;go('home')}
+const start=r=>{S.v=r;S.tab=r=='admin'?'st':r=='teacher'?'sub':''};
 
-const app = document.getElementById('app');
-const YEARS = [];
-for (let y = 2017; y <= 2031; y++) YEARS.push(y);
+const V={
+home:()=>`<section class="dt"><div class="sun"></div><div class="lt" aria-hidden="true"><span style="--x:8%;--s:26px;--t:11s;--d:0s">ሀ</span><span style="--x:24%;--s:32px;--t:14s;--d:-5s">ሰ</span><span style="--x:42%;--s:24px;--t:12s;--d:-8s">በ</span><span style="--x:60%;--s:34px;--t:15s;--d:-2s">ነ</span><span style="--x:76%;--s:26px;--t:12s;--d:-6s">አ</span><span style="--x:90%;--s:30px;--t:14s;--d:-9s">ወ</span></div><div class="txt"><p class="sn">Debre Tabor Secondary School</p><h1>ደብረ ታቦር ሁለተኛ ደረጃ ትምህርት ቤት</h1><p class="sl">«በእውቀት የታነጸ፣ በስነ-ምግባር የበለጸገ ትውልድ እንገነባለን!»</p></div></section><div class="modes"><button onclick="go('login','student')">Student Mode<small>See and print your results</small></button><button onclick="go('login','teacher')">Teacher Mode<small>Subjects, marks, new students</small></button><button onclick="go('login','admin')">Admin Mode<small>Accounts, access, reports, graphs</small></button></div>`,
+login:()=>bar(S.r[0].toUpperCase()+S.r.slice(1)+' login')+`<div class="card"><div class="row"><input id="i" placeholder="User ID" autocomplete="username"></div><div class="row"><input id="p" placeholder="Password" type="password" autocomplete="current-password" ${S.r=='student'?'inputmode="numeric"':''}></div><button onclick="doLogin()">Open</button><p id="er" style="color:#c0392b"></p></div>`,
+student,teacher,admin};
+const fail=m=>{document.getElementById('er').textContent=m};
+async function doLogin(){const {data,error}=await db.auth.signInWithPassword({email:mail($('i')),password:$('p')});
+ if(error)return fail('ID or password is wrong. Check both and try again.');
+ const {data:pr}=await db.from('profiles').select('*').eq('id',data.user.id).single();
+ if(!pr||pr.role!=S.r){await db.auth.signOut();return fail('This ID does not belong to this mode.')}
+ if(!pr.active){await db.auth.signOut();return fail('This account is closed. Ask the school admin to open it.')}
+ ME=pr;start(pr.role);render()}
 
-const W = [
-  ['Test', 20, 'test'],
-  ['Assign.', 10, 'assignment'],
-  ['Mid', 20, 'mid'],
-  ['Final', 50, 'final_exam']
-];
+async function student(){let h=bar(ME.full_name)+`<p class="mut">${ME.code} - ${cls(ME)}</p>`+ysel();
+ const {data:r,error}=await db.rpc('my_result',{p_year:S.y,p_sem:S.m});
+ if(error)return h+`<div class="card">${esc(error.message)}</div>`;
+ if(r&&r.closed)return h+'<div class="card">Results are closed by the school admin right now. Please check again later.</div>';
+ if(!r||!r.complete)return h+'<div class="card">Results for this year and semester are not complete yet.</div>';
+ const l=lvl(r.average),th=W.map(w=>`<th>${w[0]} ${w[1]}%</th>`).join(''),tr=r.rows.map(x=>`<tr><td>${esc(x.subject)}</td>${W.map(w=>`<td>${x[w[2]]}</td>`).join('')}<td><b>${x.total}</b></td></tr>`).join('');
+ return h+`<div class="card sc"><table><tr><th>Subject</th>${th}<th>Total</th></tr>${tr}</table></div><div class="sum"><div>Total<b>${r.total}</b></div><div>Average<b>${r.average}%</b></div><div>Rank in class<b>${r.rank}</b></div><div>Status<b>${r.status}</b></div><div>Level<span class="pill" style="background:${l[1]}">${l[0]}</span></div></div><div class="row"><button onclick="window.print()">Download / print my result (PDF)</button></div><p class="mut">In the print window choose "Save as PDF" to download.</p>
+ <div class="paper"><h2>Debre Tabor Secondary School</h2><p>Student result card - Year ${S.y}, Semester ${S.m}</p><p>Name: <b>${esc(ME.full_name)}</b><br>ID: ${ME.code} - ${cls(ME)}</p><table><tr><th>Subject</th>${th}<th>Total</th></tr>${tr}</table><p>Total: <b>${r.total}</b> - Average: <b>${r.average}%</b> - Rank: <b>${r.rank}</b> - Status: <b>${r.status}</b></p><p style="margin-top:36px">Teacher signature: ____________ Director signature and stamp: ____________</p></div>`}
 
-const SLOGANS = [
-  '«በእውቀት የታነጸ፣ በስነ-ምግባር የበለጸገ ትውልድ እንገነባለን!»',
-  '«ትምህርት የብርሃን መንገድ፣ የስኬት ቁልፍ ነው!»',
-  '«ዛሬ በትጋት እንማራለን፤ ነገ ሀገር እንገነባለን!»',
-  '«በዲሲፕሊን እና በትጋት የላቀ ውጤት እናስመዘግባለን!»'
-];
+function stForm(){const g=S.g;return`<div class="card"><b>Register a student</b><div class="row"><input id="nm" placeholder="Full name"><select id="sx"><option>M</option><option>F</option></select><select id="gd" onchange="S.g=+this.value;render()">${opts([9,10,11,12],g)}</select><select id="sc">${opts(['A','B','C','D','E'])}</select>${g>10?'<select id="sm"><option>Natural</option><option>Social</option></select>':''}<button onclick="addSt()">Add student</button></div><p class="mut">The system creates the ID and the 6-digit password.</p></div>`}
+function resBox(){const o=S.last;if(!o)return'';return`<div class="paper show"><b>New accounts - give each person their own line</b><div class="sc"><table><tr><th>ID</th><th>Name</th><th>Password</th></tr>${o.map(u=>u.error?`<tr><td colspan="3">${esc(u.name)}: ${esc(u.error)}</td></tr>`:`<tr><td>${u.code}</td><td>${esc(u.name)}</td><td>${u.password}</td></tr>`).join('')}</table></div><button class="no" onclick="window.print()">Print this sheet</button></div>`}
+async function createUsers(items){try{const out=[];for(let i=0;i<items.length;i+=14){out.push(...(await api({action:'create',items:items.slice(i,i+14)})).users)}S.last=out}catch(e){MSG=e.message}render()}
+async function addSt(){const n=$('nm').trim();if(!n)return;const e=document.getElementById('sm');await createUsers([{role:'student',full_name:n,sex:$('sx'),grade:+$('gd'),section:$('sc'),stream:e?e.value:'All'}])}
 
-// Local / Offline Store (Also acts as fallback if Supabase tables are unreachable)
-const STORE = {
-  notices: [
-    { id: 1, target: 'all', date: 'ዛሬ', text: 'ማሳሰቢያ፡ የ1ኛ ሴሚስተር ማጠቃለያ ፈተና ውጤት ተለቋል። ተማሪዎች ውጤታችሁን ማየትና ሪፖርት ካርድ ማተም ትችላላችሁ!' },
-    { id: 2, target: 'teacher', date: 'አስቸኳይ', text: 'ለመምህራን፡ የሁሉም ትምህርቶች የ20% እና የ50% ውጤት እስከ አርብ 11፡00 ሰዓት ድረስ ተሞልቶ እንዲጠናቀቅ እናሳስባለን።' }
-  ],
-  subjects: ['Mathematics', 'English', 'Physics', 'Chemistry', 'Biology', 'Civics', 'Amharic', 'Geography', 'History', 'ICT'],
-  students: [
-    { id: 'DT-1001', name: 'Abebe Kebede', grade: 12, stream: 'Natural', section: 'A', gender: 'M' },
-    { id: 'DT-1002', name: 'Tigist Alemu', grade: 12, stream: 'Natural', section: 'A', gender: 'F' },
-    { id: 'DT-1003', name: 'Dawit Tadesse', grade: 12, stream: 'Natural', section: 'A', gender: 'M' },
-    { id: 'DT-1004', name: 'Selamawit Bekele', grade: 11, stream: 'Social', section: 'B', gender: 'F' },
-    { id: 'DT-1005', name: 'Yohannes Girma', grade: 10, stream: '', section: 'A', gender: 'M' },
-    { id: 'DT-1006', name: 'Mekdes Haile', grade: 9, stream: '', section: 'C', gender: 'F' }
-  ],
-  marks: {
-    'DT-1001': {
-      Mathematics: { test: 18, assignment: 9, mid: 18, final_exam: 45 },
-      English: { test: 16, assignment: 9, mid: 17, final_exam: 42 },
-      Physics: { test: 19, assignment: 10, mid: 18, final_exam: 46 },
-      Chemistry: { test: 17, assignment: 9, mid: 16, final_exam: 43 },
-      Biology: { test: 18, assignment: 10, mid: 19, final_exam: 44 },
-      Civics: { test: 19, assignment: 10, mid: 18, final_exam: 47 },
-      ICT: { test: 20, assignment: 10, mid: 19, final_exam: 48 }
-    },
-    'DT-1002': {
-      Mathematics: { test: 19, assignment: 10, mid: 19, final_exam: 47 },
-      English: { test: 18, assignment: 9, mid: 18, final_exam: 45 },
-      Physics: { test: 18, assignment: 9, mid: 17, final_exam: 44 },
-      Chemistry: { test: 19, assignment: 10, mid: 18, final_exam: 46 },
-      Biology: { test: 20, assignment: 10, mid: 19, final_exam: 48 },
-      Civics: { test: 18, assignment: 9, mid: 18, final_exam: 45 },
-      ICT: { test: 19, assignment: 10, mid: 20, final_exam: 47 }
-    },
-    'DT-1003': {
-      Mathematics: { test: 14, assignment: 8, mid: 13, final_exam: 33 },
-      English: { test: 15, assignment: 8, mid: 14, final_exam: 35 },
-      Physics: { test: 13, assignment: 7, mid: 12, final_exam: 31 },
-      Chemistry: { test: 14, assignment: 8, mid: 14, final_exam: 34 },
-      Biology: { test: 15, assignment: 9, mid: 15, final_exam: 36 },
-      Civics: { test: 16, assignment: 9, mid: 15, final_exam: 38 },
-      ICT: { test: 17, assignment: 9, mid: 16, final_exam: 40 }
-    }
-  }
-};
+async function teacher(){let h=bar(ME.full_name)+tabs([['sub','My subjects'],['mk','Enter marks'],['ad','Add student']])+msgBox();
+ if(S.tab=='ad')return h+resBox()+stForm();
+ const {data:mine}=await db.from('subjects').select('*').eq('teacher_id',ME.id).order('grade').order('name');
+ if(S.tab=='sub'){const g=S.g;return h+`<div class="card"><b>Add a subject</b><div class="row"><input id="sn" placeholder="Subject name"><select id="sg" onchange="S.g=+this.value;render()">${opts([9,10,11,12],g)}</select>${g>10?'<select id="ss"><option>All</option><option>Natural</option><option>Social</option></select>':''}<button onclick="addSub()">Add subject</button></div></div><div class="card sc"><table><tr><th>Subject</th><th>Grade</th><th>Stream</th><th></th></tr>${(mine||[]).map(b=>`<tr><td>${esc(b.name)}</td><td>${b.grade}</td><td>${b.stream}</td><td><button class="x" onclick="delSub(${b.id})">Delete</button></td></tr>`).join('')||'<tr><td colspan="4">No subjects yet. Add the subjects you teach.</td></tr>'}</table></div>`}
+ const b=(mine||[]).find(x=>x.id==S.sb)||(mine||[])[0];if(!b)return h+'<div class="card">Add a subject first.</div>';S.sb=b.id;
+ const {data:st}=await db.from('settings').select('*').single();
+ let q=db.from('profiles').select('id,code,full_name').eq('role','student').eq('grade',b.grade).eq('section',S.sec).order('full_name');if(b.stream!='All')q=q.eq('stream',b.stream);
+ const {data:stu}=await q,ids=(stu||[]).map(s=>s.id);
+ const {data:mk}=ids.length?await db.from('marks').select('*').eq('subject_id',b.id).eq('year',S.y).eq('semester',S.m).in('student_id',ids):{data:[]};
+ const M=Object.fromEntries((mk||[]).map(x=>[x.student_id,x])),dis=st.entry_open?'':'disabled';
+ return h+`<div class="row"><select onchange="S.sb=+this.value;render()">${mine.map(x=>`<option value="${x.id}" ${x.id==b.id?'selected':''}>${esc(x.name)} - Grade ${x.grade} ${x.stream}</option>`).join('')}</select><label>Section <select onchange="S.sec=this.value;render()">${opts(['A','B','C','D','E'],S.sec)}</select></label></div>`+ysel()+(st.entry_open?'':'<div class="card">Marks entry is closed by the admin. You can view marks but not change them.</div>')+`<div class="card sc"><table><tr><th>Student</th>${W.map(w=>`<th>${w[0]} /${w[1]}</th>`).join('')}<th>Total (auto)</th></tr>${(stu||[]).map(s=>{const m=M[s.id]||{};return`<tr><td>${esc(s.full_name)}</td>${W.map(w=>`<td><input type="number" step="any" min="0" max="${w[1]}" value="${m[w[2]]??''}" ${dis} onchange="setMk('${s.id}',${b.id},'${w[2]}',this.value,${w[1]})"></td>`).join('')}<td id="t${s.id}">${m.total??'-'}</td></tr>`}).join('')||'<tr><td colspan="6">No students in this section.</td></tr>'}</table></div><p class="mut">Marks save when you leave a box. The total is calculated by the system.</p>`}
+async function setMk(sid,bid,f,v,max){const val=v===''?null:Math.max(0,Math.min(max,+v));const {data,error}=await db.from('marks').upsert({year:S.y,semester:S.m,student_id:sid,subject_id:bid,[f]:val},{onConflict:'year,semester,student_id,subject_id'}).select('total').single();if(error){alert(error.message);return}document.getElementById('t'+sid).textContent=data.total??'-'}
+async function addSub(){const n=$('sn').trim();if(!n)return;const e=document.getElementById('ss'),{error}=await db.from('subjects').insert({name:n,grade:+$('sg'),stream:e?e.value:'All',teacher_id:ME.id});if(error)MSG=error.message;render()}
+async function delSub(id){const {error}=await db.from('subjects').delete().eq('id',id);if(error)MSG=error.message;render()}
 
-try {
-  const saved = localStorage.getItem('dt_school_store_v2');
-  if (saved) Object.assign(STORE, JSON.parse(saved));
-} catch (e) {}
-const saveStore = () => {
-  try { localStorage.setItem('dt_school_store_v2', JSON.stringify(STORE)); } catch (e) {}
-};
+async function admin(){let h=bar('Admin')+tabs([['st','Students'],['tc','Teachers'],['ac','Access'],['rp','Report'],['gr','Graph']])+msgBox();
+ if(S.tab=='st')return h+resBox()+stForm()+`<div class="card"><b>Register many students</b><p class="mut">One per line: Full name, M or F, grade, section, stream (Natural or Social for grades 11-12)</p><textarea id="bk" rows="4" style="width:100%"></textarea><div class="row"><button onclick="bulk()">Create accounts</button></div></div>`+await stList();
+ if(S.tab=='tc')return h+resBox()+await tcList();
+ if(S.tab=='ac')return h+await acView();
+ if(S.tab=='rp')return h+await rpView();
+ return h+await grView()}
+async function stList(){const PS=50,qs=S.q.replace(/[,%()]/g,'');let q=db.from('profiles').select('*',{count:'exact'}).eq('role','student').order('code').range(S.page*PS,S.page*PS+PS-1);if(qs)q=q.or(`full_name.ilike.%${qs}%,code.ilike.%${qs}%`);
+ const {data,count}=await q;S.rows=data||[];
+ return`<div class="card"><div class="row"><input id="qq" value="${esc(S.q)}" placeholder="Search name or ID"><button onclick="S.q=$('qq');S.page=0;render()">Search</button><span class="mut">${count??0} students</span></div><div class="sc"><table><tr><th>ID</th><th>Name</th><th>Class</th><th></th></tr>${S.rows.map((p,i)=>`<tr><td>${p.code}</td><td>${esc(p.full_name)}</td><td>${cls(p)}</td><td><button class="${p.active?'o':'x'}" onclick="setActive(${i},${!p.active})">${p.active?'Open':'Closed'}</button> <button class="o" onclick="newPw(${i})">New password</button></td></tr>`).join('')}</table></div><div class="row"><button class="o" ${S.page?'':'disabled'} onclick="S.page--;render()">Previous</button><button class="o" ${(S.page+1)*PS<(count||0)?'':'disabled'} onclick="S.page++;render()">Next</button></div></div>`}
+async function bulk(){const items=$('bk').split('\n').map(l=>l.split(',').map(x=>x.trim())).filter(a=>a[0]).map(a=>({role:'student',full_name:a[0],sex:(a[1]||'').toUpperCase()||null,grade:+a[2],section:(a[3]||'A').toUpperCase(),stream:a[4]||'All'}));if(items.length)await createUsers(items)}
+async function setActive(i,v){const {error}=await db.from('profiles').update({active:v}).eq('id',S.rows[i].id);if(error)MSG=error.message;render()}
+async function newPw(i){const p=S.rows[i];try{const r=await api({action:'setPassword',code:p.code});S.last=[{code:p.code,name:p.full_name,password:r.password}]}catch(e){MSG=e.message}render()}
+async function tcList(){const {data}=await db.from('profiles').select('*').eq('role','teacher').order('code');S.rows=data||[];
+ return`<div class="card"><b>Register a teacher</b><div class="row"><input id="tn" placeholder="Teacher name"><button onclick="addTc()">Add teacher</button></div></div><div class="card sc"><table><tr><th>ID</th><th>Name</th><th>New password</th><th></th></tr>${S.rows.map((t,i)=>`<tr><td><input id="ti${i}" value="${esc(t.code)}" size="7"></td><td>${esc(t.full_name)}</td><td><input id="tp${i}" placeholder="leave empty" size="10"></td><td><button onclick="saveTc(${i})">Save</button> <button class="${t.active?'o':'x'}" onclick="setActive(${i},${!t.active})">${t.active?'Open':'Closed'}</button></td></tr>`).join('')}</table></div>`}
+async function addTc(){const n=$('tn').trim();if(n)await createUsers([{role:'teacher',full_name:n}])}
+async function saveTc(i){const t=S.rows[i],c=$('ti'+i).trim().toUpperCase(),p=$('tp'+i).trim();if(!c||(p&&p.length<6)){MSG='The ID cannot be empty and a new password needs 6 or more characters.';return render()}
+ try{await api({action:'setUser',code:t.code,newCode:c,password:p||undefined});S.last=p?[{code:c,name:t.full_name,password:p}]:null}catch(e){MSG=e.message}render()}
+async function acView(){const {data:s}=await db.from('settings').select('*').single();const tg=(k,t,d)=>`<div class="card"><b>${t}</b><p class="mut">${d}</p><button class="${s[k]?'':'x'}" onclick="setSet('${k}',${!s[k]})">${s[k]?'Open - tap to close':'Closed - tap to open'}</button></div>`;
+ return tg('results_open','Student results','When closed, students can log in but cannot see results. Open it again here at any time.')+tg('entry_open','Teacher marks entry','When closed, teachers can view marks but cannot change them.')}
+async function setSet(k,v){const {error}=await db.from('settings').update({[k]:v}).eq('id',1);if(error)MSG=error.message;render()}
+async function rpView(){const {data,error}=await db.rpc('class_report',{p_year:S.y,p_sem:S.m,p_grade:S.g,p_section:S.sec});
+ return ysel()+`<div class="row"><label>Grade <select onchange="S.g=+this.value;render()">${opts([9,10,11,12],S.g)}</select></label><label>Section <select onchange="S.sec=this.value;render()">${opts(['A','B','C','D','E'],S.sec)}</select></label></div>`+(error?`<div class="card">${esc(error.message)}</div>`:`<div class="card sc"><table><tr><th>Rank</th><th>ID</th><th>Name</th><th>Stream</th><th>Average</th><th>Status</th></tr>${(data||[]).map(r=>`<tr><td>${r.class_rank}</td><td>${r.code}</td><td>${esc(r.full_name)}</td><td>${r.stream}</td><td>${r.average}</td><td>${r.status}</td></tr>`).join('')||'<tr><td colspan="6">No complete results for this class yet.</td></tr>'}</table></div>`)}
+async function grView(){const {data}=await db.from('year_stats').select('*');if(!data||!data.length)return'<div class="card">No results entered yet.</div>';
+ const n=data.length,b=data.reduce((p,c)=>c.avg_mark>p.avg_mark?c:p),d=n>1?data[n-1].avg_mark-data[n-2].avg_mark:0;
+ return`<div class="card"><b>${n>1?(d>=0?'Results are rising':'Results are falling'):'Only one year so far'}</b><p class="mut">Best year: ${b.year} (average ${b.avg_mark}%).${n>1?' Change from last year: '+(d>=0?'+':'')+d.toFixed(1)+' points.':''}</p>${data.map(r=>`<div class="row"><span style="width:44px">${r.year}</span><div style="flex:1"><div class="bar" style="width:${r.avg_mark}%"></div><div class="bar p" style="width:${r.pass_pct}%;margin-top:3px"></div></div><span class="mut" style="width:130px">${r.avg_mark}% avg, ${r.pass_pct}% pass</span></div>`).join('')}<p class="mut">Green: average mark. Blue: share of students at or above 50%.</p></div>`}
 
-// Helpers
-const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const \$ = i => document.getElementById(i)?.value ?? '';
-const mail = c => c.trim().toLowerCase() + '@school.local';
-const cls = p => 'Grade ' + p.grade + (p.grade > 10 && p.stream ? ' ' + p.stream : '') + ' - ' + p.section;
-const opts = (a, s) => a.map(x => `<option value="\${esc(x)}" x == s ? 'selected' : ''>{esc(x)}</option>`).join('');
-const lvl = a => a >= 80 ? ['Excellent', '#16a34a']
-               : a >= 65 ? ['Very Good', '#2563eb']
-               : a >= 50 ? ['Good', '#d97706']
-               : ['Needs improvement', '#dc2626'];
-
-let S = {
-  v: 'home', r: 'student', y: 2019, m: 1, tab: '',
-  g: 12, sec: 'A', sub: 'Mathematics', page: 0, q: '',
-  printMode: false, showNotices: false, sloganIdx: 0, celebrated: false
-};
-let ME = null, MSG = '';
-
-function notify(text) {
-  const box = document.getElementById('toast');
-  if (!box) return;
-  const el = document.createElement('div');
-  el.className = 'toast-item';
-  el.textContent = text;
-  box.appendChild(el);
-  setTimeout(() => el.remove(), 3500);
-}
-
-function celebrate() {
-  const c = document.getElementById('confetti');
-  if (!c) return;
-  const ctx = c.getContext('2d');
-  c.width = window.innerWidth;
-  c.height = window.innerHeight;
-  const pieces = Array.from({ length: 80 }, () => ({
-    x: Math.random() * c.width,
-    y: -20 - Math.random() * 200,
-    r: 4 + Math.random() * 5,
-    dx: -2 + Math.random() * 4,
-    dy: 3 + Math.random() * 4,
-    color: ['#ffd45e', '#0b6e4f', '#3b82c4', '#ef4444', '#10b981'][Math.floor(Math.random() * 5)]
-  }));
-  let frame = 0;
-  function step() {
-    ctx.clearRect(0, 0, c.width, c.height);
-    pieces.forEach(p => {
-      p.x += p.dx;
-      p.y += p.dy;
-      ctx.fillStyle = p.color;
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      ctx.fill();
-    });
-    if (++frame < 110) requestAnimationFrame(step);
-    else ctx.clearRect(0, 0, c.width, c.height);
-  }
-  step();
-}
-
-const msgBox = () => {
-  const m = MSG;
-  MSG = '';
-  return m ? `<div class="card" style="border-color:#dc2626;color:#dc2626;padding:10px 14px"><b>⚠️ ስህተት:</b> \${esc(m)}</div>` : '';
-};
-
-const noticeDrawer = () => {
-  if (!S.showNotices) return '';
-  return `<div class="drawer">
-    <div class="row" style="justify-content:space-between;margin-top:0">
-      <b>🔔 የትምህርት ቤቱ ማሳሰቢያዎች (School Reminders)</b>
-      <button class="o" style="padding:4px 10px" onclick="S.showNotices=false;render()">ዝጋ ✕</button>
-    </div>
-    \${STORE.notices.length ? STORE.notices.map(n => `
-      <div style="padding:10px;border-bottom:1px solid var(--bd)">
-        <span class="pill" style="background:var(--ac2);color:#000;margin-right:6px">${esc(n.date || 'አዲስ')}</span>
-        ${esc(n.text)}
-      </div>
-    `).join('') : '<p class="mut">ምንም አዲስ ማሳሰቢያ የለም።</p>'}
-  </div>`;
-};
-
-const noticeBanner = (role = 'all') => {
-  const list = STORE.notices.filter(n => n.target === 'all' || n.target === role);
-  if (!list.length) return '';
-  return `<div class="notice-bar">
-    <span class="notice-badge">🔔 ማሳሰቢያ</span>
-    <div style="flex:1">\${esc(list[0].text)}</div>
-    <button class="o" style="padding:4px 10px;font-size:0.82rem" onclick="S.showNotices=!S.showNotices;render()">ሁሉንም እይ (\${STORE.notices.length})</button>
-  </div>`;
-};
-
-const go = (v, r) => {
-  S = { ...S, v, r: r || S.r, tab: '', printMode: false, showNotices: false };
-  MSG = '';
-  render();
-};
-
-const tabs = l => `<div class="tabs">\${l.map(t => `<button class="${S.tab == t[0] ? 'on' : ''}" onclick="S.tab='${t[0]}';S.page=0;render()">${t[1]}</button>`).join('')}</div>`;
-
-const bar = t => `<header>
-  <div>
-    <b>\${esc(t)}<small>Debre Tabor Secondary School • ደብረ ታቦር ሁለተኛ ደረጃ ት/ቤት</small></b>
-  </div>
-  <div class="row" style="margin:0">
-    <button class="bell-btn" title="ማሳሰቢያዎች" onclick="S.showNotices=!S.showNotices;render()">
-      🔔<span class="bell-count">\${STORE.notices.length}</span>
-    </button>
-    \${ME ? '<button class="o" onclick="out()">Log out</button>' : '<button class="o" onclick="go(\'home\')">Home</button>'}
-  </div>
-</header>\${noticeDrawer()}`;
-
-const ysel = () => `<div class="row">
-  <label>Year <select onchange="S.y=+this.value;render()">\${opts(YEARS, S.y)}</select></label>
-  <label>Semester <select onchange="S.m=+this.value;render()">\${opts([1, 2], S.m)}</select></label>
-</div>`;
-
-async function api(body) {
-  if (!HAS_DB) return { ok: true };
-  const { data: { session } } = await db.auth.getSession();
-  const r = await fetch('/api/admin', {
-    method: 'POST',
-    headers: { 'content-type': 'application/json', authorization: 'Bearer ' + session.access_token },
-    body: JSON.stringify(body)
-  });
-  const j = await r.json();
-  if (!r.ok) throw new Error(j.error || 'Request failed');
-  return j;
-}
-
-async function out() {
-  if (HAS_DB && db) {
-    try { await db.auth.signOut(); } catch (e) {}
-  }
-  ME = null;
-  S.celebrated = false;
-  notify('በተሳካ ሁኔታ ወጥተዋል (Logged out)');
-  go('home');
-}
-
-// Live Auto-Calculator in Teacher Table
-function updateRowTotal(sid) {
-  const t = Math.min(20, Math.max(0, Number($(`m_\({sid}_test`)) \vert{}\vert{} 0)); const a = Math.min(10, Math.max(0, Number($(`m_\){sid}_assignment`)) || 0));
-  const m = Math.min(20, Math.max(0, Number($(`m_\({sid}_mid`)) \vert{}\vert{} 0)); const f = Math.min(50, Math.max(0, Number($(`m_\){sid}_final_exam`)) || 0));
-  const tot = t + a + m + f;
-  const pill = document.getElementById(`tot_\({sid}`); if (pill) { pill.textContent = tot; pill.style.background = tot >= 50 ? 'var(--ac)' : '#dc2626'; } }  // Login Handler (Supports Live Supabase DB + Seamless Local Fallback) async function doLogin(e) { e.preventDefault(); const id = $('lid').trim(); const pw = $('lpw').trim(); if (!id \vert{}\vert{} !pw) { MSG = 'እባክዎ መለያ ቁጥር እና የይለፍ ቃል ያስገቡ።'; return render(); }  if (HAS_DB) { try { const { data, error } = await db.auth.signInWithPassword({ email: id.includes('@') ? id : mail(id), password: pw }); if (error) { MSG = error.message; return render(); } const { data: prof } = await db.from('profiles').select('*').eq('id', data.user.id).maybeSingle(); ME = prof ? { id: prof.code \vert{}\vert{} id, uid: data.user.id, name: prof.full_name \vert{}\vert{} prof.name \vert{}\vert{} id, role: prof.role \vert{}\vert{} S.r, grade: prof.grade \vert{}\vert{} 12, stream: prof.stream \vert{}\vert{} 'Natural', section: prof.section \vert{}\vert{} 'A' } : { id, uid: data.user.id, name: data.user.user_metadata?.full_name \vert{}\vert{} id, role: S.r, grade: 12, stream: 'Natural', section: 'A' }; await syncFromSupabase(); } catch (err) { MSG = err.message \vert{}\vert{} 'Authentication error'; return render(); } } else { if (S.r === 'student') { const stu = STORE.students.find(s => s.id.toLowerCase() === id.toLowerCase()) \vert{}\vert{} STORE.students[0]; ME = { ...stu, role: 'student' }; } else if (S.r === 'teacher') { ME = { id, name: 'መምህር ካሳሁን ታደሰ (Teacher)', role: 'teacher' }; S.tab = 'sub'; } else { ME = { id, name: 'ርዕሰ መምህር / Admin', role: 'admin' }; S.tab = 'st'; } }  notify(`እንኳን ደህና መጡ፣ \){ME.name}!`);
-  S.v = ME.role || S.r;
-  render();
-}
-
-// Sync live Supabase data into STORE if connected
-async function syncFromSupabase() {
-  if (!HAS_DB) return;
-  try {
-    const { data: profs } = await db.from('profiles').select('*').eq('role', 'student');
-    if (profs && profs.length) {
-      STORE.students = profs.map(p => ({
-        id: p.code || p.id,
-        uid: p.id,
-        name: p.full_name || p.name || 'Student',
-        grade: p.grade || 9,
-        stream: p.stream || '',
-        section: p.section || 'A',
-        gender: p.gender || 'M'
-      }));
-    }
-    const { data: subs } = await db.from('subjects').select('*');
-    if (subs && subs.length) {
-      STORE.subjects = subs.map(s => s.name);
-    }
-    const { data: mrks } = await db.from('marks').select('*').eq('year', S.y).eq('semester', S.m);
-    if (mrks && mrks.length) {
-      mrks.forEach(m => {
-        const st = STORE.students.find(x => x.uid === m.student_id || x.id === m.student_id);
-        const sid = st ? st.id : m.student_id;
-        const subName = subs?.find(x => x.id === m.subject_id)?.name || m.subject || 'Subject';
-        if (!STORE.marks[sid]) STORE.marks[sid] = {};
-        STORE.marks[sid][subName] = {
-          test: Number(m.test) || 0,
-          assignment: Number(m.assignment) || 0,
-          mid: Number(m.mid) || 0,
-          final_exam: Number(m.final_exam) || 0
-        };
-      });
-    }
-  } catch (e) {
-    console.warn('Supabase sync notice:', e.message);
-  }
-}
-
-// Teacher: Save Marks (Both Local + Supabase)
-async function saveMarks() {
-  const list = STORE.students.filter(s => s.grade == S.g && s.section == S.sec);
-  for (const s of list) {
-    if (!STORE.marks[s.id]) STORE.marks[s.id] = {};
-    const t = Math.min(20, Math.max(0, Number($(`m_\({s.id}_test`)) \vert{}\vert{} 0)); const a = Math.min(10, Math.max(0, Number($(`m_\){s.id}_assignment`)) || 0));
-    const m = Math.min(20, Math.max(0, Number($(`m_\({s.id}_mid`)) \vert{}\vert{} 0)); const f = Math.min(50, Math.max(0, Number($(`m_\){s.id}_final_exam`)) || 0));
-    STORE.marks[s.id][S.sub] = { test: t, assignment: a, mid: m, final_exam: f };
-
-    if (HAS_DB && s.uid) {
-      try {
-        await db.from('marks').upsert({
-          student_id: s.uid,
-          subject: S.sub,
-          year: S.y,
-          semester: S.m,
-          test: t,
-          assignment: a,
-          mid: m,
-          final_exam: f
-        });
-      } catch (e) {}
-    }
-  }
-  saveStore();
-  notify(`✅ የ\({S.sub} ውጤት በተሳካ ሁኔታ ተቀምጧል!`); render(); }  // Register Student async function addStudent(e) { e.preventDefault(); const id = $('sid').trim().toUpperCase(); const name = $('sname').trim(); const grade = Number($('sgrade')); const stream = grade > 10 ? $('sstream') : ''; const section = $('ssec').trim().toUpperCase() \vert{}\vert{} 'A'; const gender = $('sgender') \vert{}\vert{} 'M'; if (!id \vert{}\vert{} !name) { MSG = 'እባክዎ የተማሪውን መለያ (ID) እና ሙሉ ስም ያስገቡ።'; return render(); } if (STORE.students.some(s => s.id === id)) { MSG = 'ይህ መለያ ቁጥር (ID) ቀድሞ ተመዝግቧል።'; return render(); }  if (HAS_DB) { try { await api({ action: 'createStudent', code: id, full_name: name, grade, stream, section, gender }); } catch (err) { MSG = err.message; return render(); } }  STORE.students.unshift({ id, name, grade, stream, section, gender }); saveStore(); notify(`🎉 ተማሪ \){name} (\({id}) በተሳካ ሁኔታ ተመዝግቧል!`); render(); }  // Delete Student (Admin) function delStudent(id) { STORE.students = STORE.students.filter(s => s.id !== id); delete STORE.marks[id]; saveStore(); notify(`ተማሪ \){id} ተሰርዟል።`);
-  render();
-}
-
-// Post Reminder Notice
-function addNotice(e) {
-  e.preventDefault();
-  const text = $('ntext').trim();
-  const target = $('ntarget');
-  if (!text) return;
-  STORE.notices.unshift({ id: Date.now(), target, date: 'አዲስ', text });
-  saveStore();
-  notify('📢 አዲስ ማሳሰቢያ ለሁሉም ተጠቃሚዎች ተለቋል!');
-  render();
-}
-
-function delNotice(id) {
-  STORE.notices = STORE.notices.filter(n => n.id !== id);
-  saveStore();
-  notify('ማሳሰቢያው ተሰርዟል።');
-  render();
-}
-
-// Views
-const V = {
-  home: () => `
-    \({noticeBanner('all')}\){noticeDrawer()}
-    <section class="dt">
-      <div class="cloud" style="--y:28px;--w:140px;--spd:34s;--d:0s"></div>
-      <div class="cloud" style="--y:74px;--w:190px;--spd:44s;--d:-12s"></div>
-      <div class="sun"></div>
-      <div class="mountains"></div>
-      <div class="lt" aria-hidden="true">
-        <span style="--x:8%;--s:28px;--t:11s;--d:0s">ሀ</span>
-        <span style="--x:22%;--s:34px;--t:14s;--d:-4s">ሰ</span>
-        <span style="--x:38%;--s:26px;--t:12s;--d:-7s">በ</span>
-        <span style="--x:54%;--s:36px;--t:15s;--d:-2s">ነ</span>
-        <span style="--x:70%;--s:28px;--t:12s;--d:-6s">አ</span>
-        <span style="--x:86%;--s:32px;--t:14s;--d:-9s">ወ</span>
-      </div>
-      <div class="txt">
-        <div class="row" style="justify-content:space-between;margin:0 0 8px">
-          <div class="emblem">🎓 Debre Tabor Secondary School</div>
-          <button class="bell-btn" onclick="S.showNotices=!S.showNotices;render()">
-            🔔 ማሳሰቢያዎች <span class="bell-count">\${STORE.notices.length}</span>
-          </button>
-        </div>
-        <h1>ደብረ ታቦር ሁለተኛ ደረጃ ትምህርት ቤት</h1>
-        <p class="sl" id="slogan-txt">\${SLOGANS[S.sloganIdx]}</p>
-      </div>
-    </section>
-
-    <div class="modes">
-      <button class="m-stu" onclick="go('login','student')">
-        <span>👨‍🎓 Student Mode (ተማሪ)</span>
-        <small>See and print your results • ውጤትዎን ይመልከቱ እና ያትሙ</small>
-      </button>
-      <button class="m-tch" onclick="go('login','teacher')">
-        <span>👩‍🏫 Teacher Mode (መምህር)</span>
-        <small>Subjects, marks, new students • ውጤት ይሙሉ እና ተማሪ ይመዝግቡ</small>
-      </button>
-      <button class="m-adm" onclick="go('login','admin')">
-        <span>🛡️ Admin Mode (አስተዳዳሪ)</span>
-        <small>Accounts, access, reports, graphs • መለያዎችን እና ማሳሰቢያዎችን ይቆጣጠሩ</small>
-      </button>
-    </div>
-  `,
-
-  login: () => {
-    const roleInfo = {
-      student: ['Student Mode Login', 'ለሙከራ፡ DT-1001 ወይም DT-1002 ብለው ይግቡ', 'DT-1001'],
-      teacher: ['Teacher Mode Login', 'ለሙከራ፡ T-101 ብለው ይግቡ', 'T-101'],
-      admin: ['Admin Mode Login', 'ለሙከራ፡ ADMIN ብለው ይግቡ', 'ADMIN']
-    };
-    const [title, hint, defVal] = roleInfo[S.r] || roleInfo.student;
-    return bar(title) + msgBox() + `
-      <div class="card" style="max-width:460px;margin:24px auto">
-        <h3 style="margin-top:0">\({esc(title)}</h3>\){!HAS_DB ? `<p class="mut" style="font-size:0.9rem">${esc(hint)}</p>` : ''}
-        <form onsubmit="doLogin(event)">
-          <div style="margin-bottom:12px">
-            <label style="display:block;margin-bottom:4px;font-weight:600">User Code / ID</label>
-            <input id="lid" style="width:100%" value="\${!HAS_DB ? defVal : ''}" placeholder="Enter ID code" required>
-          </div>
-          <div style="margin-bottom:16px">
-            <label style="display:block;margin-bottom:4px;font-weight:600">Password</label>
-            <input id="lpw" type="password" style="width:100%" value="\${!HAS_DB ? '123456' : ''}" placeholder="••••••••" required>
-          </div>
-          <div class="row">
-            <button type="submit" style="flex:1">Sign In (ግባ)</button>
-            <button type="button" class="o" onclick="go('home')">Cancel</button>
-          </div>
-        </form>
-      </div>
-    `;
-  },
-
-  student: () => {
-    const stu = STORE.students.find(s => s.id === ME.id) || ME;
-    const myMarks = STORE.marks[stu.id] || {};
-    const rows = Object.entries(myMarks).map(([sub, m]) => {
-      const tot = (Number(m.test) || 0) + (Number(m.assignment) || 0) + (Number(m.mid) || 0) + (Number(m.final_exam) || 0);
-      return { sub, ...m, tot };
-    });
-    const sum = rows.reduce((a, b) => a + b.tot, 0);
-    const avg = rows.length ? Number((sum / rows.length).toFixed(1)) : 0;
-    const [badgeText, badgeColor] = lvl(avg);
-
-    if (avg >= 80 && !S.celebrated) {
-      S.celebrated = true;
-      setTimeout(celebrate, 250);
-    }
-
-    return bar(`Student Portal • \${stu.name}`) + noticeBanner('all') + `
-      <div class="card">
-        <div class="row" style="justify-content:space-between">
-          <div class="ring-box">
-            <div class="ring" style="--pct:avg"><span>{avg}%</span></div>
-            <div>
-              <h3 style="margin:0">\${esc(stu.name)} <span class="pill" style="background:var(--ac)">\${esc(stu.id)}</span></h3>
-              <p class="mut" style="margin:4px 0 0">\${esc(cls(stu))} • S.y E.C (Semester {S.m})</p>
-            
+(async()=>{try{const {data:{session}}=await db.auth.getSession();if(session){const {data:pr}=await db.from('profiles').select('*').eq('id',session.user.id).single();if(pr&&pr.active){ME=pr;start(pr.role)}}}catch(e){}render()})();
+</script></body></html>
